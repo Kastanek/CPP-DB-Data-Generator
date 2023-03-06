@@ -1,9 +1,0 @@
-Package: sqlite3
-Version: 3.40.1
-Port-Version: 1
-Depends: vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-windows
-Multi-Arch: same
-Abi: 385fe6a68a166aa269f562303c79447fc5ed272e97f85a56f5286a8c38bdc289
-Description: SQLite is a software library that implements a self-contained, serverless, zero-configuration, transactional SQL database engine.
-Status: install ok half-installed
