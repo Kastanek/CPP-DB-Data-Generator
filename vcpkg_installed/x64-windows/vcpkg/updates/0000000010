@@ -1,0 +1,8 @@
+Package: soci
+Version: 4.0.3
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: fd9825b14fbd9f5799eba47e0351d069f50e08034025bdb80ba17157acd1a30b
+Description: SOCI database access library
+Status: install ok installed

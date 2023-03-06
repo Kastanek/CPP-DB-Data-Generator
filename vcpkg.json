@@ -1,0 +1,13 @@
+{
+  "name": "cppzapoctak",
+  "version": "1.0.0",
+  "dependencies": [
+    "sqlite3",
+    "soci",
+    {
+      "name": "soci",
+      "features": ["sqlite3"]
+    },
+    "pugixml"
+  ]
+}
