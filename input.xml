@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<tables>
+    <table name="Basic" records="5" insertBy="15000">
+        <columns>
+            <column name="MyColumn" type="string">
+                <data>
+                    <value>První řádek</value>
+                    <value>Druhý řádek</value>
+                    <value></value>
+                    <value>Čtvrtý řádek</value>
+                </data>
+            </column>
+        </columns>
+    </table>
+    <table name="basicSrategy" records="20">
+        <columns>
+            <column name="MyColumn" type="string" autogenerate="true">
+                <strategy>
+                    <length>12</length>
+                    <uniquePercent>50</uniquePercent>
+                    <nullPercent>10</nullPercent>
+                </strategy>
+            </column>
+        </columns>
+    </table>
+    <table name="clone" records="20">
+        <columns>
+            <column name="MyColumn" type="string" autogenerate="true" clone="5">
+                <strategy>
+                    <length>12</length>
+                    <uniquePercent>50</uniquePercent>
+                    <nullPercent>10</nullPercent>
+                </strategy>
+            </column>
+        </columns>
+    </table>
+    <table name="combined" records="20">
+        <columns>
+            <column name="Name" type="string" autogenerate="true">
+                <data>
+                    <value>Chuck Norris</value>
+                    <value>Medvídek Pů</value>
+                    <value>James Bond</value>
+                </data>
+                <strategy>
+                    <faker>
+                        <description>
+                            name-fullName
+                        </description>
+                    </faker>
+                    <uniquePercent>100</uniquePercent>
+                </strategy>
+            </column>
+            <column name="Address" type="string" autogenerate="true">
+                <data>
+                    <value>EverywhereStreet 42</value>
+                </data>
+                <strategy>
+                    <faker>
+                        <description>
+                            address-fullAddress
+                        </description>
+                    </faker>
+                    <uniquePercent>100</uniquePercent>
+                </strategy>
+            </column>
+        </columns>
+    </table>
+
+    <table name="Datatypes" records="2">
+        <columns>
+            <column name="StringColumn" type="string">
+                <data>
+                    <value>První řádek</value>
+                    <value>Druhý řádek</value>
+                </data>
+            </column>
+            <column name="IntColumn" type="int">
+                <data>
+                    <value>73</value>
+                    <value>42</value>
+                </data>
+            </column>
+            <column name="LongColumn" type="long">
+                <data>
+                    <value>424242424242424242</value>
+                    <value>-8787848458845159</value>
+                </data>
+            </column>
+            <column name="DoubleColumn" type="double">
+                <data>
+                    <value>3.14</value>
+                    <value>0.00000005</value>
+                </data>
+            </column>
+            <column name="BooleanColumn" type="bool">
+                <data>
+                    <value>true</value>
+                    <value>false</value>
+                </data>
+            </column>
+            <column name="DateColumn" type="date">
+                <data>
+                    <value>2022-2-22</value>
+                    <value>1918-10-28</value>
+                </data>
+            </column>
+        </columns>
+    </table>
+
+    <table name="faker" records="20">
+        <columns>
+            <column name="MyColumn" type="string" autogenerate="true">
+                <strategy>
+                    <faker locale="sk">
+                        <description>
+                            address-fullAddress
+                        </description>
+                    </faker>
+                    <uniquePercent>75</uniquePercent>
+                </strategy>
+            </column>
+        </columns>
+    </table>
+    <table name="COMPLEX" records="20">
+        <columns>
+            <column name="ID" type="long" autogenerate="true">
+                <strategy autoincrement="true">
+
+                </strategy>
+            </column>
+            <column name="Name" type="string" autogenerate="true">
+                <data>
+                    <value>Honza</value>
+                </data>
+                <strategy>
+                    <faker locale="sk">
+                        <description>
+                            name-firstName
+                        </description>
+                    </faker>
+                    <uniquePercent>
+                        80
+                    </uniquePercent>
+                </strategy>
+            </column>
+            <column name="Surname" type="string" autogenerate="true">
+                <data>
+                    <value>Tester</value>
+                </data>
+                <strategy>
+                    <faker>
+                        <description>
+                            name-lastName
+                        </description>
+                    </faker>
+                    <uniquePercent>
+                        90
+                    </uniquePercent>
+                </strategy>
+            </column>
+            <column name="Birth" type="date" autogenerate="true">
+                <data>
+                    <value>1901-01-01</value>
+                </data>
+                <strategy>
+                    <uniquePercent>70</uniquePercent>
+                    <lowerBound>1945-01-01</lowerBound>
+                    <upperBound>2022-01-01</upperBound>
+                </strategy>
+            </column>
+            <column name="Country" type="string" autogenerate="true">
+                <data>
+                    <value></value>
+                </data>
+                <strategy>
+                    <faker>
+                        <description>
+                            address-city
+                        </description>
+                    </faker>
+                    <uniquePercent>
+                        60
+                    </uniquePercent>
+                </strategy>
+            </column>
+            <column name="Salary_EUR" type="int" autogenerate="true">
+                <data>
+                    <value>666</value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        85
+                    </uniquePercent>
+                    <lowerBound>500</lowerBound>
+                    <upperBound>10000</upperBound>
+                </strategy>
+            </column>
+            <column name="All_inclusive" type="bool" autogenerate="true">
+                <data>
+                    <value>true</value>
+                </data>
+                <strategy>
+                    <nullPercent>
+                        10
+                    </nullPercent>
+                </strategy>
+            </column>
+        </columns>
+        <sqlpostprocessing>
+            CREATE TABLE SALARY AS (SELECT * FROM COMPLEX ORDER BY SALARY_EUR DESC)
+        </sqlpostprocessing>
+    </table>
+
+
+</tables>
