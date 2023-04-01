@@ -11,7 +11,7 @@ void DatabaseService::createTable(const Table& table)
 {
 	try
 	{
-		session sql(backEnd, "mydatabase2.db");
+		session sql(backEnd, "../data/mydatabase2.db");
 
 		{
 			sql.drop_table("MyTable");
