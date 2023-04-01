@@ -3,16 +3,18 @@
 #include<soci/sqlite3/soci-sqlite3.h>
 #include<iostream>
 #include "xmlelements.h"
+#include "TableDataService.h"
 using namespace std;
 using namespace soci;
 backend_factory const& backEnd = *soci::factory_sqlite3();
 void DatabaseService::createTable(const Table& table)
 {
-
 	try
 	{
 		session sql(backEnd, "mydatabase2.db");
+
 		{
+			sql.drop_table("MyTable");
 			ddl_type ddl = sql.create_table(table.name);
 			for (auto&& column : table.columns)
 			{
@@ -26,46 +28,32 @@ void DatabaseService::createTable(const Table& table)
 
 
 		// prepare statement
-		soci::statement stmt = (sql.prepare << "INSERT INTO MyTable(MyColumn,MyColumn2) VALUES(:val1, :val2)");
-
-
-		for (int i = 0; i < 2; i++) {
-
-		stmt.exchange(soci::use(table.columns.at(i).data.at(i)));
-		}
-
-		stmt.define_and_bind();
-		stmt.execute(true);
-		stmt.bind_clean_up();
-
-
-
-		
-
-
-		//soci::statement stmt = (sql.prepare << "INSERT INTO MyTable (MyColumn) VALUES (:value1");
-
-		//// Bind values to the placeholders in the statement
-		//string value1 = "world";
-		//std::string value2 = "hello";
-		//stmt.exchange(soci::use(value1));
-		////stmt.exchange(soci::use(value2));
-
-		//stmt.define_and_bind();
-		//stmt.execute(true);
-		//stmt.bind_clean_up();
-
-
-		/*for (int i = 0; i < table.records; i++) {
-			for (auto&& column : table.columns)
+		auto insertQuery = table.getInsertQuery();
+		soci::statement stmt = (sql.prepare << insertQuery);
+		TableDataService service(table);
+		string value;
+		indicator ind = i_null;
+		for (int row = 0; row < table.records; row+=50000) {
+			transaction tr(sql); 
 			{
-				stmt.exchange(use(column.data.at(i)));
+				for (int i = 0; i < 50000; i++) {
+					for (int column = 0; column < 2; column++) {
 
+						value = service.getData(row+i, column);
+						//cout << value << endl;
+						if (value.empty())
+							stmt.exchange(soci::use(value, ind));
+						else
+							stmt.exchange(soci::use(value));
+					}
+
+					stmt.define_and_bind();
+					stmt.execute(true);
+					stmt.bind_clean_up();
+				}
 			}
-			stmt.execute(true);
-
-
-		}*/
+			tr.commit();
+		}
 	}
 	catch (std::exception const& e)
 	{

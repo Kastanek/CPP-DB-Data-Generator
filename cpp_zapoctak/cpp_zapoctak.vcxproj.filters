@@ -24,6 +24,9 @@
     <ClCompile Include="DatabaseService.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="TableDataService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dataType.h">
@@ -39,6 +42,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="DatabaseService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TableDataService.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
