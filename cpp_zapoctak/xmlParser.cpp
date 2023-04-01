@@ -34,7 +34,7 @@ bool XMLParser::parse(const char* path, vector<Table>& tabless) {
             Column columnss;
             columnss.name = column.attribute("name").as_string();
             columnss.dataType = column.attribute("type").as_string();
-            columnss.nullable = column.attribute("nullable").as_bool();
+            columnss.nullable = column.attribute("nullable").as_bool(true);
             columnss.clone = column.attribute("clone").as_int();
             columnss.autogenerate = column.attribute("autogenerate").as_bool();
 

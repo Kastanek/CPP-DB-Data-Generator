@@ -4,6 +4,7 @@
 #include <string>
 #include "generatingStrategy.h"
 #include "xmlelements.h"
+#include<vector>
 struct Column {
 
 	std::string name;

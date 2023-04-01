@@ -6,19 +6,23 @@
 #include "xmlelements.h"
 #include "generatingStrategy.h"
 #include "xmlParser.h"
-
+#include "DatabaseService.h"
+//sqlite viewer https://inloop.github.io/sqlite-viewer/
+//https://sqliteviewer.app/
 using namespace std;
 using namespace soci;
 using namespace pugi;
-backend_factory const& backEnd = *soci::factory_sqlite3();
+//backend_factory const& backEnd = *soci::factory_sqlite3();
 int main(int argc, char** argv) {
     vector<string> args(argv + 1, argv + argc);
 
     XMLParser parser;
     vector<Table> tabless;
     parser.parse(args.at(0).c_str(), tabless);
+    DatabaseService service;
+    service.createTables(tabless);
    
-    
+   
 
     for (auto&& a : tabless) {
         cout << a.name << " " << a.records << " " << a.insertBy << " " << a.sql << endl;
@@ -29,4 +33,5 @@ int main(int argc, char** argv) {
         }
         cout << " \n" << endl;
     }
+    return 0;
 }

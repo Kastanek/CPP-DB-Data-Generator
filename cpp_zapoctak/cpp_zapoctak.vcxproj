@@ -131,10 +131,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="DatabaseService.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="xmlParser.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="DatabaseService.h" />
     <ClInclude Include="dataType.h" />
     <ClInclude Include="generatingStrategy.h" />
     <ClInclude Include="xmlelements.h" />
