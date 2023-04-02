@@ -4,6 +4,8 @@
 #include<iostream>
 #include "xmlelements.h"
 #include "TableDataService.h"
+#include <chrono>
+#include<thread>
 using namespace std;
 using namespace soci;
 backend_factory const& backEnd = *soci::factory_sqlite3();
@@ -11,10 +13,10 @@ void DatabaseService::createTable(const Table& table)
 {
 	try
 	{
-		session sql(backEnd, "../data/mydatabase2.db");
+		session sql(backEnd, "../data/mydatabase2.db"+table.name);
 
 		{
-			sql.drop_table("MyTable");
+			//sql.drop_table("MyTable");
 			ddl_type ddl = sql.create_table(table.name);
 			for (auto&& column : table.columns)
 			{
@@ -33,13 +35,20 @@ void DatabaseService::createTable(const Table& table)
 		TableDataService service(table);
 		string value;
 		indicator ind = i_null;
-		for (int row = 0; row < table.records; row+=50000) {
-			transaction tr(sql); 
-			{
-				for (int i = 0; i < 50000; i++) {
-					for (int column = 0; column < 2; column++) {
+		int insertBy = table.insertBy > table.records ? table.records : table.insertBy;
+		cout << insertBy << endl;
 
-						value = service.getData(row+i, column);
+
+
+
+		for (int row = 0; row < table.records; row += insertBy) {
+			transaction tr(sql);
+			{
+				for (int i = 0; i < insertBy; i++) {
+					if ((row + i) % 100000 == 0)
+						cout << row + i << table.name << endl;
+					for (int column = 0; column < table.columns.size(); column++) {
+						value = service.getData(row + i, column);
 						//cout << value << endl;
 						if (value.empty())
 							stmt.exchange(soci::use(value, ind));
@@ -88,8 +97,26 @@ void DatabaseService::insertData(const Table& table)
 
 void DatabaseService::createTables(const std::vector<Table>& tables)
 {
-	for (auto&& table : tables) {
+	auto start = chrono::high_resolution_clock::now();
+	/*for (auto&& table : tables) {
 
 		createTable(table);
+	}*/
+	std::vector<std::thread> threads;
+
+	for (auto&& table : tables) {
+		threads.emplace_back([this, table]() {
+			createTable(table);
+			});
 	}
+
+	
+	for (auto&& thread : threads) {
+		thread.join();
+	}
+	auto end = chrono::high_resolution_clock::now();
+
+	double duration = chrono::duration_cast<chrono::microseconds>(end - start).count() / 1000000.0;
+
+	cout << "Execution time: " << duration << " seconds" << endl;
 }
