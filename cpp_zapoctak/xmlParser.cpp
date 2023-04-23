@@ -7,7 +7,6 @@
 #include "generatingStrategy.h"
 using namespace std;
 using namespace pugi;
-
 bool XMLParser::parse(const char* path, vector<Table>& tabless) {
     pugi::xml_document doc;
     pugi::xml_parse_result result = doc.load_file(path);
@@ -64,10 +63,11 @@ bool XMLParser::parse(const char* path, vector<Table>& tabless) {
 
                 // Process other strategies
                 strategies.length = strategy.child("length").text().as_int();
-                strategies.upperBound = strategy.child("lowerBound").text().get();
+                strategies.lowerBound = strategy.child("lowerBound").text().get();
                 strategies.upperBound = strategy.child("upperBound").text().get();
                 strategies.unique = strategy.child("uniquePercent").text().as_int();
                 strategies.nullPercent = strategy.child("nullPercent").text().as_int();
+                strategies.records=tabl.records;
                 columnss.strategy = strategies;
                 cout << strategy.child("uniquePercent").text().as_int() << endl;
 

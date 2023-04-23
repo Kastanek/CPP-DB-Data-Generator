@@ -7,10 +7,16 @@
 #include <chrono>
 #include<thread>
 #include "strategyContext.h"
+#include <random>
+
 using namespace std;
 using namespace soci;
+
+
+
+
 backend_factory const& backEnd = *soci::factory_sqlite3();
-long seeder::seed = 0;
+
 void DatabaseService::createTable(const Table& table)
 {
 	try
@@ -29,7 +35,7 @@ void DatabaseService::createTable(const Table& table)
 
 			}
 		}
-
+		 
 
 		// prepare statement
 		auto insertQuery = table.getInsertQuery();
@@ -45,7 +51,7 @@ void DatabaseService::createTable(const Table& table)
 		for (int row = 0; row < table.records; row += insertBy) {
 			transaction tr(sql);
 			{
-				values.reserve(table.columns.size());
+				//values.reserve(table.columns.size());
 				for (int i = 0; i < insertBy; i++) {
 					if ((row + i) % 100000 == 0)
 						cout << row + i << table.name << endl;

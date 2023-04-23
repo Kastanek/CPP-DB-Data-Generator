@@ -53,9 +53,6 @@
     <ClInclude Include="DataStrategy.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="seeder.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="strategyContext.h">
       <Filter>Header Files</Filter>
     </ClInclude>

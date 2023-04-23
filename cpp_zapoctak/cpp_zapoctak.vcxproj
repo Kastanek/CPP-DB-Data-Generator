@@ -142,7 +142,6 @@
     <ClInclude Include="DataStrategy.h" />
     <ClInclude Include="dataType.h" />
     <ClInclude Include="generatingStrategy.h" />
-    <ClInclude Include="seeder.h" />
     <ClInclude Include="strategyContext.h" />
     <ClInclude Include="TableDataService.h" />
     <ClInclude Include="xmlelements.h" />

@@ -13,6 +13,21 @@ using namespace std;
 using namespace soci;
 using namespace pugi;
 //backend_factory const& backEnd = *soci::factory_sqlite3();
+
+//find suitable class
+void processTable(Table& table) {
+    vector<Column> newColumns;
+    for (auto&& c : table.columns) {
+        newColumns.push_back(c);
+        for (int i = 1; i <c.clone; i++) {
+            Column clone(c);
+            clone.name += to_string(i + 1);
+            clone.strategy.init();
+            newColumns.push_back(clone);
+        }
+    }
+    table.columns = newColumns;
+}
 int main(int argc, char** argv) {
     vector<string> args(argv + 1, argv + argc);
 
@@ -20,6 +35,9 @@ int main(int argc, char** argv) {
     vector<Table> tabless;
     parser.parse(args.at(0).c_str(), tabless);
     DatabaseService service;
+    for (auto&& t : tabless) {
+		processTable(t);
+	}
     service.createTables(tabless);
    
    
