@@ -41,30 +41,25 @@ void DatabaseService::createTable(const Table& table)
 		cout << insertBy << endl;
 
 		StrategyContext::registerStrategies();
-		string value;
 		vector<string> values;
 		for (int row = 0; row < table.records; row += insertBy) {
 			transaction tr(sql);
 			{
-				//values.reserve(table.columns.size());
+				values.reserve(table.columns.size());
 				for (int i = 0; i < insertBy; i++) {
 					if ((row + i) % 100000 == 0)
 						cout << row + i << table.name << endl;
 					for (int column = 0; column < table.columns.size(); column++) {
-						//value = service.getData(row + i, column);
-						//cout << value << " ";
-						if (value.empty())
-							values.push_back(service.getData(row + i, column));
-							//stmt.exchange(soci::use(value, ind));
-						else
-							values.push_back(service.getData(row + i, column));
-							//stmt.exchange(soci::use(value));
-					
+
+						values.push_back(service.getData(row + i, column));
+
 					}
 					for (auto const& e : values) {
-						stmt.exchange(use(e));
+						if (e.empty())
+							stmt.exchange(use(e,ind));
+						else
+							stmt.exchange(use(e));
 					}
-					//cout << endl;
 					stmt.define_and_bind();
 					stmt.execute(true);
 					stmt.bind_clean_up();
@@ -91,18 +86,6 @@ soci::data_type DatabaseService::getDataType(const std::string dataType)
 
 	}
 	return it->second;
-}
-
-void DatabaseService::insertData(const Table& table)
-{
-	for (int i = 0; i < table.records; i++) {
-		for (auto&& column : table.columns)
-		{
-
-
-		}
-	}
-
 }
 
 void DatabaseService::createTables(const std::vector<Table>& tables)
