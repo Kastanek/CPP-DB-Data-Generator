@@ -30,7 +30,7 @@ class DoubleDataStrategy : public DataStrategy {
 class StringDataStrategy : public DataStrategy {
 	std::string getData(GeneratingStrategy& strategy) override {
 		long seed = seeder::getSeed();
-		std::cout << "seed: " << seed << std::endl;
+		//std::cout << "seed: " << seed << std::endl;
 		std::mt19937 rng(seed);
 		const std::string charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 

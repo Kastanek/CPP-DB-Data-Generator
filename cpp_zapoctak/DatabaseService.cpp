@@ -35,31 +35,40 @@ void DatabaseService::createTable(const Table& table)
 		auto insertQuery = table.getInsertQuery();
 		soci::statement stmt = (sql.prepare << insertQuery);
 		TableDataService service(table);
-		string value;
+		string test = "test";
 		indicator ind = i_null;
 		int insertBy = table.insertBy > table.records ? table.records : table.insertBy;
 		cout << insertBy << endl;
 
 		StrategyContext::registerStrategies();
-
+		string value;
+		vector<string> values;
 		for (int row = 0; row < table.records; row += insertBy) {
 			transaction tr(sql);
 			{
+				//values.reserve(table.columns.size());
 				for (int i = 0; i < insertBy; i++) {
 					if ((row + i) % 100000 == 0)
 						cout << row + i << table.name << endl;
 					for (int column = 0; column < table.columns.size(); column++) {
-						value = service.getData(row + i, column);
-						//cout << value << endl;
+						//value = service.getData(row + i, column);
+						//cout << value << " ";
 						if (value.empty())
-							stmt.exchange(soci::use(value, ind));
+							values.push_back(service.getData(row + i, column));
+							//stmt.exchange(soci::use(value, ind));
 						else
-							stmt.exchange(soci::use(value));
+							values.push_back(service.getData(row + i, column));
+							//stmt.exchange(soci::use(value));
+					
 					}
-
+					for (auto const& e : values) {
+						stmt.exchange(use(e));
+					}
+					//cout << endl;
 					stmt.define_and_bind();
 					stmt.execute(true);
 					stmt.bind_clean_up();
+					values.clear();
 				}
 			}
 			tr.commit();
@@ -111,10 +120,10 @@ void DatabaseService::createTables(const std::vector<Table>& tables)
 			});
 	}*/
 	for (auto&& table : tables) {
-			createTable(table);
+		createTable(table);
 	}
 
-	
+
 	for (auto&& thread : threads) {
 		thread.join();
 	}
