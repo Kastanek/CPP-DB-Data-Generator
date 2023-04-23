@@ -132,14 +132,18 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DatabaseService.cpp" />
+    <ClCompile Include="strategyContext.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="TableDataService.cpp" />
     <ClCompile Include="xmlParser.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DatabaseService.h" />
+    <ClInclude Include="DataStrategy.h" />
     <ClInclude Include="dataType.h" />
     <ClInclude Include="generatingStrategy.h" />
+    <ClInclude Include="seeder.h" />
+    <ClInclude Include="strategyContext.h" />
     <ClInclude Include="TableDataService.h" />
     <ClInclude Include="xmlelements.h" />
     <ClInclude Include="xmlParser.h" />

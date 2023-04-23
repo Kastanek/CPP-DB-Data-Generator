@@ -6,17 +6,19 @@
 #include "TableDataService.h"
 #include <chrono>
 #include<thread>
+#include "strategyContext.h"
 using namespace std;
 using namespace soci;
 backend_factory const& backEnd = *soci::factory_sqlite3();
+long seeder::seed = 0;
 void DatabaseService::createTable(const Table& table)
 {
 	try
 	{
-		session sql(backEnd, "../data/mydatabase2.db"+table.name);
+		session sql(backEnd, "../data/mydatabase2.db");
 
 		{
-			//sql.drop_table("MyTable");
+			sql.drop_table("MyTable");
 			ddl_type ddl = sql.create_table(table.name);
 			for (auto&& column : table.columns)
 			{
@@ -38,8 +40,7 @@ void DatabaseService::createTable(const Table& table)
 		int insertBy = table.insertBy > table.records ? table.records : table.insertBy;
 		cout << insertBy << endl;
 
-
-
+		StrategyContext::registerStrategies();
 
 		for (int row = 0; row < table.records; row += insertBy) {
 			transaction tr(sql);
@@ -104,10 +105,13 @@ void DatabaseService::createTables(const std::vector<Table>& tables)
 	}*/
 	std::vector<std::thread> threads;
 
-	for (auto&& table : tables) {
+	/*for (auto&& table : tables) {
 		threads.emplace_back([this, table]() {
 			createTable(table);
 			});
+	}*/
+	for (auto&& table : tables) {
+			createTable(table);
 	}
 
 	

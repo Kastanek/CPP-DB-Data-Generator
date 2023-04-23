@@ -27,6 +27,9 @@
     <ClCompile Include="TableDataService.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="strategyContext.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dataType.h">
@@ -45,6 +48,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="TableDataService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DataStrategy.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="seeder.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="strategyContext.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -8,4 +8,4 @@ struct GeneratingStrategy {
     int length = 8;
     std::string upperBound;
     std::string lowerBound;
-};
+};  
