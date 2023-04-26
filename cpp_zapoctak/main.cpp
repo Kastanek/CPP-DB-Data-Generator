@@ -18,6 +18,7 @@ using namespace pugi;
 void processTable(Table& table) {
     vector<Column> newColumns;
     for (auto&& c : table.columns) {
+        c.strategy.init();
         newColumns.push_back(c);
         for (int i = 1; i <c.clone; i++) {
             Column clone(c);

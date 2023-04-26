@@ -60,32 +60,27 @@ struct Table {
 	std::string sql;
 
 	std::string getInsertQuery() const {
-		//TODO extremely uneffective and ugly
-		std::vector<std::string> names;
+		std::ostringstream oss;
+		oss << "INSERT INTO " << name << "(";
+
+		// Append column names to the query string
+		std::string sep = "";
 		for (const auto& column : columns) {
-			names.push_back(column.name);
+			oss << sep << column.name;
+			sep = ", ";
 		}
 
-		std::ostringstream oss;
-		oss << "INSERT INTO "<<name<<"(";
-		for (size_t i = 0; i < names.size(); ++i) {
-			if (i != 0) {
-				oss << ", ";
-			}
-			oss << names[i];
-		}
+		// Append parameter placeholders to the query string
 		oss << ") VALUES(";
-		for (size_t i = 0; i < names.size(); ++i) {
-			if (i != 0) {
-				oss << ", ";
-			}
-			oss << ":";
-			oss << names[i];
+		sep = "";
+		for (const auto& column : columns) {
+			oss << sep << ":" << column.name;
+			sep = ", ";
 		}
+
 		oss << ")";
 		std::cout << oss.str();
 		return oss.str();
-
 	}
 
 };

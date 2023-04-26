@@ -2,8 +2,6 @@
 #include<string>
 #include<random>
 struct GeneratingStrategy {
-	GeneratingStrategy() :autoincrement(false), nullPercent(0), unique(100), length(1) {
-	}
 	long seed;
 	long sessionseed;
 	bool autoincrement;
@@ -20,5 +18,8 @@ struct GeneratingStrategy {
 	void init() {
 		std::random_device rd;
 		sessionseed = rd();
+		unique = 100;
+		nullPercent = 0;
+		length = 7;
 	}
 };
