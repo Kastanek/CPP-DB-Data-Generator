@@ -7,7 +7,7 @@
 #include "generatingStrategy.h"
 using namespace std;
 using namespace pugi;
-bool XMLParser::parse(const char* path, vector<Table>& tabless) {
+bool XMLParser::parse(const char* path, vector<Table>& tables) {
     pugi::xml_document doc;
     pugi::xml_parse_result result = doc.load_file(path);
 
@@ -17,43 +17,43 @@ bool XMLParser::parse(const char* path, vector<Table>& tabless) {
         return 1;
     }
 
-    pugi::xml_node tables = doc.child("tables");
-    for (pugi::xml_node table = tables.child("table"); table; table = table.next_sibling("table"))
+    pugi::xml_node xmlTables = doc.child("tables");
+    for (pugi::xml_node xmlTable = xmlTables.child("table"); xmlTable; xmlTable = xmlTable.next_sibling("table"))
     {
-        Table tabl;
-        tabl.name = table.attribute("name").as_string();
-        tabl.records = table.attribute("records").as_int();
-        tabl.insertBy = table.attribute("insertBy").as_int();
+        Table table;
+        table.name = xmlTable.attribute("name").as_string();
+        table.records = xmlTable.attribute("records").as_int();
+        table.insertBy = xmlTable.attribute("insertBy").as_int();
 
         // Process columns
-        pugi::xml_node columns = table.child("columns");
+        pugi::xml_node xmlColumns = xmlTable.child("columns");
 
-        for (pugi::xml_node column = columns.child("column"); column; column = column.next_sibling("column"))
+        for (pugi::xml_node xmlColumn = xmlColumns.child("column"); xmlColumn; xmlColumn = xmlColumn.next_sibling("column"))
         {
-            Column columnss;
-            columnss.name = column.attribute("name").as_string();
-            columnss.dataType = column.attribute("type").as_string();
-            columnss.nullable = column.attribute("nullable").as_bool(true);
-            columnss.clone = column.attribute("clone").as_int();
-            columnss.autogenerate = column.attribute("autogenerate").as_bool();
+            Column column;
+            column.name = xmlColumn.attribute("name").as_string();
+            column.dataType = xmlColumn.attribute("type").as_string();
+            column.nullable = xmlColumn.attribute("nullable").as_bool(true);
+            column.clone = xmlColumn.attribute("clone").as_int();
+            column.autogenerate = xmlColumn.attribute("autogenerate").as_bool();
 
             // Process column data and strategy
-            pugi::xml_node data = column.child("data");
-            for (pugi::xml_node value = data.child("value"); value; value = value.next_sibling("value"))
+            pugi::xml_node xmlData = xmlColumn.child("data");
+            for (pugi::xml_node xmlValue = xmlData.child("value"); xmlValue; xmlValue = xmlValue.next_sibling("value"))
             {
-                std::string dataValue = value.text().get();
-                columnss.addData(move(dataValue));
+                std::string dataValue = xmlValue.text().get();
+                column.addData(move(dataValue));
                 // process data value
             }
 
-            pugi::xml_node strategy = column.child("strategy");
-            GeneratingStrategy strategies;
-            if (!strategy.empty())
+            pugi::xml_node xmlStrategy = xmlColumn.child("strategy");
+            GeneratingStrategy strategy;
+            if (!xmlStrategy.empty())
             {
-                bool autoincrement = strategy.attribute("autoincrement").as_bool();
+                bool autoincrement = xmlStrategy.attribute("autoincrement").as_bool();
 
                 // Process faker strategy
-                pugi::xml_node faker = strategy.child("faker");
+                pugi::xml_node faker = xmlStrategy.child("faker");
                 if (!faker.empty())
                 {
                     std::string locale = faker.attribute("locale").as_string();
@@ -62,24 +62,24 @@ bool XMLParser::parse(const char* path, vector<Table>& tabless) {
                 }
 
                 // Process other strategies
-                strategies.length = strategy.child("length").text().as_int();
-                strategies.lowerBound = strategy.child("lowerBound").text().get();
-                strategies.upperBound = strategy.child("upperBound").text().get();
-                strategies.unique = strategy.child("uniquePercent").text().as_int();
-                strategies.nullPercent = strategy.child("nullPercent").text().as_int();
-                strategies.records=tabl.records;
-                columnss.strategy = strategies;
-                cout << strategy.child("uniquePercent").text().as_int() << endl;
+                strategy.length = xmlStrategy.child("length").text().as_int();
+                strategy.lowerBound = xmlStrategy.child("lowerBound").text().get();
+                strategy.upperBound = xmlStrategy.child("upperBound").text().get();
+                strategy.unique = xmlStrategy.child("uniquePercent").text().as_int();
+                strategy.nullPercent = xmlStrategy.child("nullPercent").text().as_int();
+                strategy.records=table.records;
+                column.strategy = strategy;
+                cout << xmlStrategy.child("uniquePercent").text().as_int() << endl;
 
                 // process other strategies
             }
-            tabl.columns.push_back(columnss);
+            table.columns.push_back(move(column));
         }
 
         // Process SQL post-processing
-        tabl.sql = table.child_value("sqlpostprocessing");
+        table.sql = xmlTable.child_value("sqlpostprocessing");
         // process SQL post-processing
-        tabless.push_back(move(tabl));
+        tables.push_back(move(table));
     }
 }
 

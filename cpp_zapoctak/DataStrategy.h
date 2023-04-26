@@ -27,7 +27,7 @@ class DoubleDataStrategy : public DataStrategy {
 	std::string getData(GeneratingStrategy& strategy) override {
 		long unique = (strategy.unique / 100.0) * strategy.records;
 		long seed = strategy.getSeed(unique);
-		std::cout << "unique: " << strategy.unique << std::endl;
+		//std::cout << "unique: " << strategy.unique << std::endl;
 		std::mt19937 rng(seed);
 		std::uniform_real_distribution<double> dist(std::stod(strategy.lowerBound), std::stod(strategy.upperBound));
 		return std::to_string(dist(rng));
@@ -88,7 +88,7 @@ public:
 
 		// Generate a random time_t value
 		std::time_t randomTime = dist(rng);
-		std::cout << randomTime<<std::endl;
+		//std::cout << randomTime<<std::endl;
 		std::tm result = {};
 		localtime_s(&result, &randomTime);
 		std::ostringstream s;

@@ -17,71 +17,6 @@ using namespace soci;
 
 backend_factory const& backEnd = *soci::factory_sqlite3();
 
-void DatabaseService::createTable(const Table& table)
-{
-	try
-	{
-		session sql(backEnd, "../data/mydatabase2.db");
-
-		{
-			sql.drop_table("MyTable");
-			ddl_type ddl = sql.create_table(table.name);
-			for (auto&& column : table.columns)
-			{
-				if (column.nullable)
-					ddl.column(column.name, getDataType(column.dataType));
-				else
-					ddl.column(column.name, getDataType(column.dataType))("NOT NULL");
-
-			}
-		}
-		 
-
-		// prepare statement
-		auto insertQuery = table.getInsertQuery();
-		soci::statement stmt = (sql.prepare << insertQuery);
-		TableDataService service(table);
-		string test = "test";
-		indicator ind = i_null;
-		int insertBy = table.insertBy > table.records ? table.records : table.insertBy;
-		cout << insertBy << endl;
-
-		StrategyContext::registerStrategies();
-		vector<string> values;
-		for (int row = 0; row < table.records; row += insertBy) {
-			transaction tr(sql);
-			{
-				//values.reserve(table.columns.size());
-				for (int i = 0; i < insertBy; i++) {
-					if ((row + i) % 100000 == 0)
-						cout << row + i << table.name << endl;
-					for (int column = 0; column < table.columns.size(); column++) {
-
-						values.push_back(service.getData(row + i, column));
-
-					}
-					for (auto const& e : values) {
-						if (e.empty())
-							stmt.exchange(use(e,ind));
-						else
-							stmt.exchange(use(e));
-					}
-					stmt.define_and_bind();
-					stmt.execute(true);
-					stmt.bind_clean_up();
-					values.clear();
-				}
-			}
-			tr.commit();
-		}
-	}
-	catch (std::exception const& e)
-	{
-		cerr << e.what() << endl;
-	}
-
-}
-
 soci::data_type DatabaseService::getDataType(const std::string dataType)
 {
 	auto it = dataTypes.find(dataType);
@@ -93,29 +28,78 @@ soci::data_type DatabaseService::getDataType(const std::string dataType)
 	}
 	return it->second;
 }
+void DatabaseService::createTable(const Table& table, session& sql)
+{
+	sql.drop_table("MyTable");
+	ddl_type ddl = sql.create_table(table.name);
+	for (auto&& column : table.columns)
+	{
+		if (column.nullable)
+			ddl.column(column.name, getDataType(column.dataType));
+		else
+			ddl.column(column.name, getDataType(column.dataType))("NOT NULL");
+	}
+}
+
+void DatabaseService::insertData(const Table& table, session& sql)
+{
+	StrategyContext::registerStrategies();
+	TableDataService service(table);
+	indicator ind = i_null;
+	// prepare statement
+	auto insertQuery = table.getInsertQuery();
+	soci::statement stmt = (sql.prepare << insertQuery);
+	int insertBy = table.insertBy > table.records ? table.records : table.insertBy;
+	cout << insertBy << endl;
+
+	vector<string> values;
+	for (int row = 0; row < table.records; row += insertBy) {
+		transaction tr(sql);
+		{
+			//values.reserve(table.columns.size());
+			for (int i = 0; i < insertBy; i++) {
+				if ((row + i) % 100000 == 0)
+					cout << row + i << table.name << endl;
+				for (int column = 0; column < table.columns.size(); column++) {
+
+					values.push_back(service.getData(row + i, column));
+
+				}
+				for (auto const& e : values) {
+					if (e.empty())
+						stmt.exchange(use(e, ind));
+					else
+						stmt.exchange(use(e));
+				}
+				stmt.define_and_bind();
+				stmt.execute(true);
+				stmt.bind_clean_up();
+				values.clear();
+			}
+		}
+		tr.commit();
+	}
+}
+
 
 void DatabaseService::createTables(const std::vector<Table>& tables)
 {
 	auto start = chrono::high_resolution_clock::now();
-	/*for (auto&& table : tables) {
 
-		createTable(table);
-	}*/
-	std::vector<std::thread> threads;
 
-	/*for (auto&& table : tables) {
-		threads.emplace_back([this, table]() {
-			createTable(table);
-			});
-	}*/
 	for (auto&& table : tables) {
-		createTable(table);
+		try {
+			session sql(backEnd, "../data/mydatabase2.db");
+			createTable(table,sql);
+			insertData(table,sql);
+
+		}
+		catch (std::exception const& e)
+		{
+			cerr << e.what() << endl;
+		}
 	}
 
-
-	for (auto&& thread : threads) {
-		thread.join();
-	}
 	auto end = chrono::high_resolution_clock::now();
 
 	double duration = chrono::duration_cast<chrono::microseconds>(end - start).count() / 1000000.0;
