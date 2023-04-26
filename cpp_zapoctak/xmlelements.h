@@ -57,7 +57,7 @@ struct Table {
 	int insertBy = 1000;
 	std::string name;
 	std::vector<Column> columns;
-	std::string sql;
+	std::string postSql;
 
 	std::string getInsertQuery() const {
 		std::ostringstream oss;

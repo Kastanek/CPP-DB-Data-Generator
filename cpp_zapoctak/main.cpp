@@ -44,7 +44,7 @@ int main(int argc, char** argv) {
    
 
     for (auto&& a : tabless) {
-        cout << a.name << " " << a.records << " " << a.insertBy << " " << a.sql << endl;
+        cout << a.name << " " << a.records << " " << a.insertBy << " " << a.postSql << endl;
         for (auto&& c : a.columns) {
             cout << c.autogenerate << " " << c.clone << " " << c.dataType << " " << c.name << " " << c.nullable << endl;
             auto s = c.strategy;

@@ -77,7 +77,7 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
         }
 
         // Process SQL post-processing
-        table.sql = xmlTable.child_value("sqlpostprocessing");
+        table.postSql = xmlTable.child_value("sql");
         // process SQL post-processing
         tables.push_back(move(table));
     }

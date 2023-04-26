@@ -81,6 +81,11 @@ void DatabaseService::insertData(const Table& table, session& sql)
 	}
 }
 
+void DatabaseService::postProcessing(const Table& table, soci::session& sql)
+{
+	sql << table.postSql;
+}
+
 
 void DatabaseService::createTables(const std::vector<Table>& tables)
 {
@@ -92,6 +97,7 @@ void DatabaseService::createTables(const std::vector<Table>& tables)
 			session sql(backEnd, "../data/mydatabase2.db");
 			createTable(table,sql);
 			insertData(table,sql);
+			postProcessing(table,sql);
 
 		}
 		catch (std::exception const& e)
