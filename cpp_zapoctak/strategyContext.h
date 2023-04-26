@@ -6,7 +6,7 @@
 class StrategyContext {
 private:
 	static std::map<std::string, std::unique_ptr<DataStrategy>> strategies;
-	StrategyContext() {}
+	StrategyContext() = delete;
 public:
 	static void registerStrategies();
 	const static  std::unique_ptr<DataStrategy>& getStrategy(const std::string& dataType);
