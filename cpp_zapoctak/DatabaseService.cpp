@@ -15,9 +15,7 @@ using namespace soci;
 
 
 
-backend_factory const& backEnd = *soci::factory_sqlite3();
-
-soci::data_type DatabaseService::getDataType(const std::string dataType)
+soci::data_type DatabaseService::getDataType(const std::string& dataType)
 {
 	auto it = dataTypes.find(dataType);
 
@@ -87,18 +85,18 @@ void DatabaseService::postProcessing(const Table& table, soci::session& sql)
 }
 
 
+
 void DatabaseService::createTables(const std::vector<Table>& tables)
 {
 	auto start = chrono::high_resolution_clock::now();
 
-
+	backend_factory const& backEnd = *soci::factory_sqlite3();
 	for (auto&& table : tables) {
 		try {
 			session sql(backEnd, "../data/mydatabase2.db");
 			createTable(table,sql);
 			insertData(table,sql);
 			postProcessing(table,sql);
-
 		}
 		catch (std::exception const& e)
 		{
