@@ -16,7 +16,6 @@ struct Column {
 	int clone;
 	std::vector<std::string> data;
 	GeneratingStrategy strategy;
-	//StrategyService* service = nullptr;
 
 
 	Column() :
@@ -26,7 +25,6 @@ struct Column {
 		autogenerate(true),
 		strategy(strategy),
 		clone(1)
-		//service(column.service)
 	{}
 	Column(const Column& other) :
 		name(other.name),

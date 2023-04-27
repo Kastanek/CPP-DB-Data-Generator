@@ -8,17 +8,17 @@
 using namespace std;
 using namespace pugi;
 bool XMLParser::parse(const char* path, vector<Table>& tables) {
-	pugi::xml_document doc;
-	pugi::xml_parse_result result = doc.load_file(path);
+	xml_document doc;
+	xml_parse_result result = doc.load_file(path);
 
 	if (!result)
 	{
-		std::cerr << "XML file parsing failed: " << result.description() << std::endl;
+		cerr << "XML file parsing failed: " << result.description() << endl;
 		return 1;
 	}
 
-	pugi::xml_node xmlTables = doc.child("tables");
-	for (pugi::xml_node xmlTable = xmlTables.child("table"); xmlTable; xmlTable = xmlTable.next_sibling("table"))
+	xml_node xmlTables = doc.child("tables");
+	for (xml_node xmlTable = xmlTables.child("table"); xmlTable; xmlTable = xmlTable.next_sibling("table"))
 	{
 		Table table;
 		table.name = xmlTable.attribute("name").as_string();
@@ -26,9 +26,9 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 		table.insertBy = xmlTable.attribute("insertBy").as_int();
 
 		// Process columns
-		pugi::xml_node xmlColumns = xmlTable.child("columns");
+		xml_node xmlColumns = xmlTable.child("columns");
 
-		for (pugi::xml_node xmlColumn = xmlColumns.child("column"); xmlColumn; xmlColumn = xmlColumn.next_sibling("column"))
+		for (xml_node xmlColumn = xmlColumns.child("column"); xmlColumn; xmlColumn = xmlColumn.next_sibling("column"))
 		{
 			Column column;
 			column.name = xmlColumn.attribute("name").as_string();
@@ -38,26 +38,26 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 			column.autogenerate = xmlColumn.attribute("autogenerate").as_bool();
 
 			// Process column data and strategy
-			pugi::xml_node xmlData = xmlColumn.child("data");
-			for (pugi::xml_node xmlValue = xmlData.child("value"); xmlValue; xmlValue = xmlValue.next_sibling("value"))
+			xml_node xmlData = xmlColumn.child("data");
+			for (xml_node xmlValue = xmlData.child("value"); xmlValue; xmlValue = xmlValue.next_sibling("value"))
 			{
-				std::string dataValue = xmlValue.text().get();
+				string dataValue = xmlValue.text().get();
 				column.addData(move(dataValue));
 				// process data value
 			}
 
-			pugi::xml_node xmlStrategy = xmlColumn.child("strategy");
+			xml_node xmlStrategy = xmlColumn.child("strategy");
 			GeneratingStrategy strategy;
 			if (!xmlStrategy.empty())
 			{
 				bool autoincrement = xmlStrategy.attribute("autoincrement").as_bool();
 
 				// Process faker strategy
-				pugi::xml_node faker = xmlStrategy.child("faker");
+				xml_node faker = xmlStrategy.child("faker");
 				if (!faker.empty())
 				{
-					std::string locale = faker.attribute("locale").as_string();
-					std::string description = faker.child_value("description");
+					string locale = faker.attribute("locale").as_string();
+					string description = faker.child_value("description");
 					// process faker strategy
 				}
 
