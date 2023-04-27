@@ -132,6 +132,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DatabaseService.cpp" />
+    <ClCompile Include="DataStrategy.cpp" />
     <ClCompile Include="strategyContext.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="TableDataService.cpp" />

@@ -12,7 +12,7 @@
 using namespace std;
 using namespace soci;
 
-
+backend_factory const& backEnd = *soci::factory_sqlite3();
 
 
 soci::data_type DatabaseService::getDataType(const std::string& dataType)
@@ -29,6 +29,7 @@ soci::data_type DatabaseService::getDataType(const std::string& dataType)
 void DatabaseService::createTable(const Table& table, session& sql)
 {
 	sql.drop_table("MyTable");
+	sql.drop_table("Sorted");
 	ddl_type ddl = sql.create_table(table.name);
 	for (auto&& column : table.columns)
 	{
@@ -41,7 +42,6 @@ void DatabaseService::createTable(const Table& table, session& sql)
 
 void DatabaseService::insertData(const Table& table, session& sql)
 {
-	StrategyContext::registerStrategies();
 	TableDataService service(table);
 	indicator ind = i_null;
 	// prepare statement
@@ -90,7 +90,7 @@ void DatabaseService::createTables(const std::vector<Table>& tables)
 {
 	auto start = chrono::high_resolution_clock::now();
 
-	backend_factory const& backEnd = *soci::factory_sqlite3();
+	
 	for (auto&& table : tables) {
 		try {
 			session sql(backEnd, "../data/mydatabase2.db");

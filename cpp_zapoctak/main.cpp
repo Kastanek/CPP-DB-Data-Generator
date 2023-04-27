@@ -12,7 +12,6 @@
 using namespace std;
 using namespace soci;
 using namespace pugi;
-//backend_factory const& backEnd = *soci::factory_sqlite3();
 
 //find suitable class
 void processTable(Table& table) {
@@ -43,7 +42,7 @@ int main(int argc, char** argv) {
    
    
 
-    for (auto&& a : tabless) {
+    /*for (auto&& a : tabless) {
         cout << a.name << " " << a.records << " " << a.insertBy << " " << a.postSql << endl;
         for (auto&& c : a.columns) {
             cout << c.autogenerate << " " << c.clone << " " << c.dataType << " " << c.name << " " << c.nullable << endl;
@@ -51,6 +50,6 @@ int main(int argc, char** argv) {
             cout<<s.autoincrement<<" "<<s.length<<" "<<s.lowerBound<<" "<<s.upperBound<<" "<<s.nullPercent<<" "<<s.unique<<endl;
         }
         cout << " \n" << endl;
-    }
+    }*/
     return 0;
 }
