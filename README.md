@@ -116,8 +116,6 @@ Struktura XML dokumentu je následující:
 - tag sloužící pro definování způsobu automatického generování dat
 - obsahuje atribut `autoincrement`, kdy při nastavení na `true` se v příslušném sloupci bude provádět autoinkrementace počínaje číslem 1
 - obsahuje následující elementy:
-    - `<faker>`
-        - obsahuje metadata pro popis generování náhodných reálně vypadajících dat
     - `<length>`
         - specifikuje délku náhodně vygenerovaného řetězce
     - `<uniquePercent>`
@@ -129,71 +127,21 @@ Struktura XML dokumentu je následující:
     - `<upperBound>`
         - udává horní hranici pro číselné typy a datumy
 
-### `<faker>`
-- tag sloužící pro popis generování náhodných reálně vypadajících dat
-- obsahuje atribut `locale` sloužící pro určení "jazyka" vygenerovaných dat
-    - seznam dostupných "locales" [zde](https://github.com/datafaker-net/datafaker#supported-locales)
-- obsahuje element `<description>`
-    - textová hodnota udávající, která z dostupných metod se má použít pro generování dat
-    - formát `provider-method`, kdy `provider` začíná malým písmenem
-    - seznam jednotlivých providerů a jejich metod [zde](https://www.datafaker.net/documentation/providers/)
-    - podporuje pouze bezparametrické metody
-    - například, pokud uživatel chce do tabulky vygenerovat náhodná jména, použije description `name-fullName`
 
 ### `<sqlpostprocessing>`
 - obsahuje SQL query, která se má vykonat po vygenerování tabulky
 
 ## Zobrazení vygenerovaných dat
-- pro účely demonstrace aplikace používá embedded H2 databázi, která se při každém spuštění programu smaže.
-- Pro prohlednutí vygenerovaných dat použijte lokálně běžící [H2 konzoli](localhost:8080/console/).
-  Údaje vyplňte podle obrázku a stiskněte "Connect"
-    - Driver class: `org.h2.Driver`
-    - JDBC URL: `jdbc:h2:mem:generator`
-    - User Name: `java`
-
-  ![H2-console](h2console.png)
-
-- Zobrazí se přehled databáze
-  ![H2-menu](h2menu.PNG)
-
-- Žlutě zvýrazněná jsou jména tabulek, které si uživatel nechal vygenerovat, poklepnutím na libovolnou z nich se do hlavního okna vygeneruje `SELECT *` query pro konkrétní tabulku
-- Tuto query spustíme tlačítkem horní liště a uvidíme obsah tabulky
-
-  ![H2-select](h2select.PNG)
 
 ## Přidání datasources
-Aplikace je snadno rozšiřitelná o nové datasources. Ve třídě `Config` stačí definovat vlastní DataSource pomocí metody anotované `@Bean`:
-```java
-@Bean(name = "MyDataSource")
-    public DataSource h2DataSource() {
-        DataSourceBuilder dataSourceBuilder = DataSourceBuilder.create();
-        dataSourceBuilder.driverClassName("<driver>");
-        dataSourceBuilder.url("<jdbcURL>");
-        dataSourceBuilder.username("username");
-        dataSourceBuilder.password("password");
-        return dataSourceBuilder.build();
-    }
-```
-V konstruktoru třídy `DatabaseService` poté stačí v kontruktoru změnit `@Qualifier` z `H2Source` na `MyDataSource`:
-```java
-public DatabaseService(@Qualifier("MyDataSource") DataSource dataSource) {
-        this.dataSource = dataSource;
-    }
-```
 
 ## Příklady
 V adresáři `./src/main/examples` je připraveno několik příkladů použití. Doporučuji spuštění příkladu `allExamples.xml`, kde jsou všechny tabulky vygenerovány najednou a je možné porovnat s konfiguračními XML soubory.
 
 ## Princip ukládání dat
-Bohužel jsem nenašel jinou možnost vytváření dynamických queries než pomocí skládání Stringů, jelikož např. `PreparedStatement` podporuje dynamické pouze hodnoty, nikoliv počet názvy a typy sloupců či tabulek. Mapování pomocí [JPA @Entity](https://www.baeldung.com/jpa-entities) bohužel také dynamiku nepodporuje.
-
-Jednotlivé queries jsou tedy konstruovány pomocí konkatenace stringů (StringBuilder).
 
 ## Generování náhodných dat
 
-K zajištění unikátnosti je použit unikátní seed předávaný instanci třídy `Random`, který by měl zaručit unikátnost napříč sloupcem i celou tabulkou. Aplikace používá tzv. `sessionRandom` seed k zaručení generování rozdílných hodnot pro opakovaná spuštění programu. Při využití Fakeru nelze zaručit unikátnost, jelikož maximální počet hodnot každého providera není předem znám. Ovšem lze ji jednoduše ověřit pomocí `SELECT DISTICT COLUMN...` query. Při použití atributu `clone` se data definovaná uživatelem kopírují, strategie však generují vždy data jiná, viz příklad `clone.xml`.
-
-Null hodnoty jsou generovány na základě pravděpodobnosti. Je generováno náhodné číslo s uniformním rozdělením v intervalu 0 až 100 a pokud je menší než požadovaná hodnota `nullPercent`, na příslušnou pozici je vložena `null` hodnota. Pro malé tabulky tedy nemusí procentuální zastoupení `null` hodnot být přesné.
 
 ## Možná rozšíření
 - podpora více datových typů sloupců
