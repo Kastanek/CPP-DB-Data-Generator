@@ -1,0 +1,67 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="tables">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="table" minOccurs="1" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="columns">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="column" minOccurs="1" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="data" minOccurs="0" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element name="value" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
+                                                            </xs:sequence>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <xs:element name="strategy" minOccurs="0">
+                                                        <xs:complexType>
+                                                            <xs:all>
+
+<!--                                                                <xs:element name="faker" minOccurs="0">-->
+<!--                                                                    <xs:complexType>-->
+<!--                                                                        <xs:sequence>-->
+<!--                                                                            <xs:element name="description" type="xs:string" minOccurs="0" maxOccurs="1"/>-->
+<!--                                                                        </xs:sequence>-->
+<!--                                                                        <xs:attribute name="locale" type="xs:string" use="optional"/>-->
+<!--                                                                    </xs:complexType>-->
+<!--                                                                </xs:element>-->
+                                                                <xs:element name="length" type="xs:positiveInteger" minOccurs="0" maxOccurs="1"/>
+                                                                <xs:element name="lowerBound" type="xs:string" minOccurs="0" maxOccurs="1"/>
+                                                                <xs:element name="upperBound" type="xs:string" minOccurs="0" maxOccurs="1"/>
+                                                                <xs:element name="uniquePercent" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
+                                                                <xs:element name="nullPercent" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
+                                                            </xs:all>
+
+
+                                                            <xs:attribute name="autoincrement" type="xs:boolean" default="false"/>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                                <xs:attribute name="name" type="xs:string" use="optional"/>
+                                                <xs:attribute name="type" type="xs:string" use="optional" default="string"/>
+                                                <xs:attribute name="nullable" type="xs:boolean" use="optional" default="true"/>
+                                                <xs:attribute name="clone" type="xs:positiveInteger" use="optional"/>
+                                                <xs:attribute name="autogenerate" type="xs:boolean" use="optional" default="false"/>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="sqlpostprocessing" type="xs:string" minOccurs="0"/>
+                        </xs:sequence>
+                        <xs:attribute name="name" type="xs:string" use="optional"/>
+                        <xs:attribute name="records" type="xs:positiveInteger" use="required"/>
+                        <xs:attribute name="insertBy" type="xs:positiveInteger" use="optional" default="1000"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

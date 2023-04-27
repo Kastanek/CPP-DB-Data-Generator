@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<tables>
+    <table name="Table" records="1000" insertBy="1000">
+        <columns>
+            <column name="Column" autogenerate="true" type="string" nullable="false" clone="3" >
+                <data>
+                    <value></value>
+                </data>
+                <strategy>
+                    <length></length>
+                    <lowerBound></lowerBound>
+                    <upperBound></upperBound>
+                    <nullPercent></nullPercent>
+                    <uniquePercent></uniquePercent>
+                </strategy>
+            </column>
+
+        </columns>
+        <sqlpostprocessing> </sqlpostprocessing>
+    </table>
+</tables>
