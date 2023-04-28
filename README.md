@@ -13,15 +13,9 @@ Aplikace používá následující externí knihovny
 - [sqlite3](https://github.com/sqlite/sqlite) - relační databázový systém, který poskytuje funkcionalitu pro ukládání, organizování a správu dat v relačních tabulkách bez nutnosti připojení k databázovému serveru
 
 ## Spuštění aplikace
-Aplikaci lze spustit z příkazové řádky z rootu projektu:  
 
-
-V případě systému Windows je třeba použít zpětné lomítko, tedy:  
-
-
-## Programátorská dokumentace
-
-
+## Dokumentace
+Dokumentaci je možno vygenerovat pomocí [doxygenu](https://www.doxygen.nl/). V rootu projektu se nachází [Doxyfile](./Doxyfile), příkaz `doxygen Doxyfile` vytvoří adresář `docs`, v němž se nachází adresář `html` obsahující soubor `index.html`, který stačí otevřít v prohlížeči.
 ## XML dokument
 
 ### Šablona
