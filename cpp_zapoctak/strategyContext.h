@@ -4,7 +4,7 @@
 #include<memory>
 #include "dataStrategy.h"
 /// <summary>
-/// Manages all the DataStrategies as singletons
+/// Manages all the DataStrategies
 /// </summary>
 class StrategyContext {
 private:
