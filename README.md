@@ -127,7 +127,8 @@ Struktura XML dokumentu je následující:
 
 ## Zobrazení vygenerovaných dat
 
-## Přidání datasources
+Pro zobrazení dat je nejjednodušší použít některý z webových SQLite viewers. Například [tady](https://sqliteviewer.app/) nebo [tady](https://inloop.github.io/sqlite-viewer/).
+## Rozšiřitelnost
 
 ## Příklady
 V adresáři `./src/main/examples` je připraveno několik příkladů použití. Doporučuji spuštění příkladu `allExamples.xml`, kde jsou všechny tabulky vygenerovány najednou a je možné porovnat s konfiguračními XML soubory.
