@@ -5,6 +5,7 @@
 /// Configuration strategy parsed from XML for generating data that is passed to the DataStrategy classes to generate the data
 /// </summary>
 struct GeneratingStrategy {
+	long increment;
 	long seed;
 	long sessionseed;
 	bool autoincrement;
@@ -24,5 +25,6 @@ struct GeneratingStrategy {
 		unique = 100;
 		nullPercent = 0;
 		length = 7;
+		increment = 1;
 	}
 };

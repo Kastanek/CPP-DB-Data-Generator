@@ -6,6 +6,8 @@
 using namespace std;
 
 string IntegerDataStrategy::getData(GeneratingStrategy& strategy) {
+	if (strategy.autoincrement)
+		return to_string(strategy.increment++);
 	long unique = (strategy.unique / 100.0) * strategy.records;
 	long seed = strategy.getSeed(unique);
 	std::mt19937 rng(seed);

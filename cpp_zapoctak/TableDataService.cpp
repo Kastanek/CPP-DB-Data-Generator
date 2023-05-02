@@ -16,8 +16,8 @@ string TableDataService::getData(int rowIx, int columnIx) {
         return data.at(rowIx);
     }
     else if (!column.autogenerate) {
-		return "";
-	}
+        return "";
+    }
     std::string& type = column.dataType;
     return strategyContext.getStrategy(type).getData(column.strategy);
 }
