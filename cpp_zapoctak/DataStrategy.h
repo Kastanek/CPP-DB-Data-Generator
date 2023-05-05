@@ -15,6 +15,8 @@ public:
 	/// <param name="strategy"></param>
 	/// <returns>string representation of the data to insert to the database</returns>
 	virtual std::string getData(GeneratingStrategy& strategy) = 0;
+protected:
+	long calculateSeed(GeneratingStrategy& strategy);
 };
 
 /// <summary>
@@ -55,4 +57,12 @@ private:
 	/// Helper function to parse a date string in the format DD - MM - YYYY
 	/// </summary>
 	std::tm parseDate(const std::string& dateStr);
+};
+class LongLongDataStrategy :public DataStrategy {
+public:
+	std::string getData(GeneratingStrategy& strategy) override;
+};
+class UnsignedLongLongDataStrategy :public DataStrategy {
+public:
+	std::string getData(GeneratingStrategy& strategy) override;
 };

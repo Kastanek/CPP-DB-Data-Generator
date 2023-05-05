@@ -18,6 +18,7 @@ private:
 	/// </summary>
 	/// <param name="table"></param>
 	StrategyContext strategyContext;
+	const std::string EMPTY="";
 public:
 	/// <summary>
 	/// Constructor taking the table to generate the data for

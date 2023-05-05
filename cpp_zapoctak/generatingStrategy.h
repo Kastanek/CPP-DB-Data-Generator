@@ -15,16 +15,13 @@ struct GeneratingStrategy {
 	int records;
 	std::string upperBound;
 	std::string lowerBound;
+	GeneratingStrategy() :autoincrement(false), nullPercent(0), unique(100), length(8),increment(1) {};
 	long getSeed(long unique) {
 		seed++;
 		return unique == 0 ? sessionseed : seed % unique + sessionseed;
 	}
-	void init() {
+	void initSeed() {
 		std::random_device rd;
 		sessionseed = rd();
-		unique = 100;
-		nullPercent = 0;
-		length = 7;
-		increment = 1;
 	}
 };

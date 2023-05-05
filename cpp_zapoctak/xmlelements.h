@@ -23,6 +23,7 @@ struct Column {
 		dataType(dataType),
 		nullable(true),
 		autogenerate(true),
+
 		strategy(strategy),
 		clone(1)
 	{}
@@ -35,17 +36,11 @@ struct Column {
 		data(other.data),
 		strategy(other.strategy)
 	{}
-	
 
-	void setName(const std::string&& name) {
-		this->name = name;
-	}
 	void addData(std::string d) {
 		data.push_back(d);
 	}
-	void setStrategy(GeneratingStrategy& strategy) {
-		this->strategy = strategy;
-	}
+
 
 };
 

@@ -9,6 +9,8 @@ StrategyContext::StrategyContext()
     strategies.emplace("double", std::make_unique<DoubleDataStrategy>());
     strategies.emplace("string", std::make_unique<StringDataStrategy>());
     strategies.emplace("date", std::make_unique<DateDataStrategy>());
+    strategies.emplace("long long", std::make_unique<LongLongDataStrategy>());
+    strategies.emplace("unsigned long long", std::make_unique<UnsignedLongLongDataStrategy>());
 }
  DataStrategy& StrategyContext::getStrategy(const std::string& dataType) {
     auto it = strategies.find(dataType);

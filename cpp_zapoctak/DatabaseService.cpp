@@ -44,7 +44,7 @@ void DatabaseService::insertData(const Table& table, session& sql)
 {
 	TableDataService service(table);
 	indicator ind = i_null;
-	// prepare statement
+	// prepare statement 
 	auto insertQuery = table.getInsertQuery();
 	soci::statement stmt = (sql.prepare << insertQuery);
 	int insertBy = table.insertBy > table.records ? table.records : table.insertBy;

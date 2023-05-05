@@ -44,7 +44,14 @@ private:
 	/// <summary>
 	/// Mapping between XML configuration supported types and soci types
 	/// </summary>
-	std::map<std::string, soci::data_type> dataTypes{ {"string",soci::dt_string}, {"int", soci::dt_integer}, {"double",soci::dt_double}, {"date",soci::dt_date}};
+	std::map<std::string, soci::data_type> dataTypes{ 
+		{"string",soci::dt_string}, 
+		{"int", soci::dt_integer},
+		{"double",soci::dt_double}, 
+		{"date",soci::dt_date},
+		{"long long",soci::dt_long_long},
+		{"unsigned long long",soci::dt_unsigned_long_long}
+	};
 public:
 	/// <summary>
 	/// Creates all the tables in database based on provided vector of Table objects

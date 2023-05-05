@@ -2,30 +2,46 @@
 #include <random>
 #include <sstream>
 #include <iomanip>
+#include <limits.h>
 
 using namespace std;
 
 string IntegerDataStrategy::getData(GeneratingStrategy& strategy) {
 	if (strategy.autoincrement)
 		return to_string(strategy.increment++);
-	long unique = (strategy.unique / 100.0) * strategy.records;
-	long seed = strategy.getSeed(unique);
+	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
+	int lower;
+	int upper;
+	if (strategy.lowerBound.empty())
+		lower = INT_MIN;
+	if (strategy.upperBound.empty())
+		upper = INT_MAX;
+
+
+	lower = stoi(strategy.lowerBound);
+	upper = stoi(strategy.upperBound);
+
 	std::uniform_int_distribution<int> dist(std::stoi(strategy.lowerBound), stoi(strategy.upperBound));
 	return std::to_string(dist(rng));
 }
 
 string DoubleDataStrategy::getData(GeneratingStrategy& strategy) {
-	long unique = (strategy.unique / 100.0) * strategy.records;
-	long seed = strategy.getSeed(unique);
+	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
+
+	double lower;
+	double upper;
+	if (strategy.lowerBound.empty())
+		lower= INT_MIN;
+	if (strategy.upperBound.empty())
+		upper = INT_MAX;
 	std::uniform_real_distribution<double> dist(std::stod(strategy.lowerBound), std::stod(strategy.upperBound));
 	return std::to_string(dist(rng));
 }
 
 string StringDataStrategy::getData(GeneratingStrategy& strategy) {
-	long unique = (strategy.unique / 100.0) * strategy.records;
-	long seed = strategy.getSeed(unique);
+	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
 	const std::string charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 	// Create a distribution over the character set
@@ -40,8 +56,7 @@ string StringDataStrategy::getData(GeneratingStrategy& strategy) {
 }
 
 string BooleanDataStrategy::getData(GeneratingStrategy& strategy) {
-	long unique = (strategy.unique / 100.0) * strategy.records;
-	long seed = strategy.getSeed(unique);
+	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
 	std::uniform_int_distribution<int> dist(0, 1);
 	bool value = dist(rng);
@@ -49,8 +64,7 @@ string BooleanDataStrategy::getData(GeneratingStrategy& strategy) {
 }
 
 string DateDataStrategy::getData(GeneratingStrategy& strategy) {
-	long unique = (strategy.unique / 100.0) * strategy.records;
-	long seed = strategy.getSeed(unique);
+	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
 	// Extract lower and upper bounds as strings
 	std::string lowerBound = strategy.lowerBound;
@@ -88,3 +102,43 @@ std::tm DateDataStrategy::parseDate(const std::string& dateStr) {
 	date.tm_mday = std::stoi(token);
 	return date;
 }
+
+std::string LongLongDataStrategy::getData(GeneratingStrategy& strategy)
+{
+	if (strategy.autoincrement)
+		return to_string(strategy.increment++);
+	long seed = calculateSeed(strategy);
+	std::mt19937 rng(seed);
+
+	long long lower;
+	long long upper;
+	if (strategy.lowerBound.empty())
+		lower = LLONG_MIN;
+	if (strategy.upperBound.empty())
+		upper = LLONG_MAX;
+	std::uniform_int_distribution<long long> dist(std::stoll(strategy.lowerBound), stoll(strategy.upperBound));
+	return std::to_string(dist(rng));
+}
+
+std::string UnsignedLongLongDataStrategy::getData(GeneratingStrategy& strategy)
+{
+	if (strategy.autoincrement)
+		return to_string(strategy.increment++);
+	long seed = calculateSeed(strategy);
+	std::mt19937 rng(seed);
+
+	unsigned long long lower;
+	unsigned long long upper;
+	if (strategy.lowerBound.empty())
+		lower = 0;
+	if (strategy.upperBound.empty())
+		upper = ULLONG_MAX;
+	std::uniform_int_distribution<unsigned long long> dist(std::stoull(strategy.lowerBound), stoull(strategy.upperBound));
+	return std::to_string(dist(rng));
+}
+long DataStrategy::calculateSeed(GeneratingStrategy& strategy)
+{
+	long unique = (strategy.unique / 100.0) * strategy.records;
+	return strategy.getSeed(unique);
+}
+
