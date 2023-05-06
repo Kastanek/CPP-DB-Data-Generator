@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<tables>
+<tables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../schema/schema.xsd">
     <table name="Table" records="1000" insertBy="1000">
         <columns>
-            <column name="Column" autogenerate="true" type="string" nullable="false" clone="3" >
+            <column name="Column" autogenerate="true" type="int" nullable="false" clone="3" >
                 <data>
-                    <value></value>
+                    <value>Data</value>
                 </data>
                 <strategy>
-                    <length></length>
-                    <lowerBound></lowerBound>
-                    <upperBound></upperBound>
-                    <nullPercent></nullPercent>
-                    <uniquePercent></uniquePercent>
+                    <length>12</length>
+                    <lowerBound>0</lowerBound>
+                    <upperBound>12</upperBound>
+                    <nullPercent>12</nullPercent>
+                    <uniquePercent>12</uniquePercent>
                 </strategy>
             </column>
 
