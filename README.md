@@ -19,8 +19,17 @@ Dokumentaci je možno vygenerovat pomocí [doxygenu](https://www.doxygen.nl/). V
 ## XML dokument
 
 ### Šablona
-Šablona konfiguračního xml souboru se nachází ve složce `template` v souboru `template.xml`.
+Šablona konfiguračního XML souboru se nachází ve složce `template` v souboru [configuration.xml](./template/configuration.xml)
 
+### Schema
+V adresáři `schema/` se nachází validační [XML schema](./schema/schema.xsd) proti jemuž je před spuštěním aplikace vhodné konfigurační XML soubor zvalidovat, jelikož může poskytnout lepší chybové hlášky.
+Pro validaci je nejvhodnější schema nalinkovat na konkrétní `.xml`soubor, tak jak je tomu v [template](./template/configuration.xml).
+Do tagu `<tables>` stačí přidat následující atributy s cestou k [XML schematu](./schema/schema.xsd) :
+```xml
+<tables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="pathTo->./schema/schema.xsd">
+```
+Validace bohužel není součástí běhu aplikace, jelikož ji zvolená knihovna nepodporuje.
 ### Struktura XML dokumentu
 
 Struktura XML dokumentu je následující:
@@ -77,8 +86,8 @@ Struktura XML dokumentu je následující:
         - podporované možnosti jsou:
             - `string`,
             - `int`,
-            - `long`,
-            - `bool`,
+            - `long long`,
+            - `unsigned long long`
             - `double`,
             - `date`
         - pokud není atribut uveden, defaultně je zvolen typ `string`
@@ -87,8 +96,8 @@ Struktura XML dokumentu je následující:
     - `clone`
         - udává, kolikrát má být sloupec vygenerován
         - hodnota n znamená, že bude vygenerováno n sloupců, tedy n=1 je shodná s neposkytnutím atributu
-        - další generované sloupce jsou pojmenovány "Column`i`", takže například při hodnotě `clone`=2 budou vygenerovány sloupce
-          `name` a `Column2`
+        - další generované sloupce jsou pojmenovány "PuvodniJmeno`i+1`", takže například při hodnotě `clone`=2 budou vygenerovány sloupce
+          `name` a `name2`
         - vhodné především pro automatické generování
     - `autogenerate`
         - boolean udávající, zda-li se mají hodnoty nedefinované v tagu data generovat
