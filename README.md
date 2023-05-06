@@ -34,9 +34,6 @@ Struktura XML dokumentu je následující:
                     <value>Hodnota</value>
                 </data>
                 <strategy>
-                    <faker locale="en">
-                        <description></description>
-                    </faker>
                     <length></length>
                     <lowerBound></lowerBound>
                     <upperBound></upperBound>
