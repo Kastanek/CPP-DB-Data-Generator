@@ -22,7 +22,7 @@ string IntegerDataStrategy::getData(GeneratingStrategy& strategy) {
 	lower = stoi(strategy.lowerBound);
 	upper = stoi(strategy.upperBound);
 
-	std::uniform_int_distribution<int> dist(std::stoi(strategy.lowerBound), stoi(strategy.upperBound));
+	std::uniform_int_distribution<int> dist(lower,upper);
 	return std::to_string(dist(rng));
 }
 
@@ -36,7 +36,7 @@ string DoubleDataStrategy::getData(GeneratingStrategy& strategy) {
 		lower= INT_MIN;
 	if (strategy.upperBound.empty())
 		upper = INT_MAX;
-	std::uniform_real_distribution<double> dist(std::stod(strategy.lowerBound), std::stod(strategy.upperBound));
+	std::uniform_real_distribution<double> dist(lower, upper);
 	return std::to_string(dist(rng));
 }
 
@@ -116,7 +116,7 @@ std::string LongLongDataStrategy::getData(GeneratingStrategy& strategy)
 		lower = LLONG_MIN;
 	if (strategy.upperBound.empty())
 		upper = LLONG_MAX;
-	std::uniform_int_distribution<long long> dist(std::stoll(strategy.lowerBound), stoll(strategy.upperBound));
+	std::uniform_int_distribution<long long> dist(lower,upper);
 	return std::to_string(dist(rng));
 }
 
@@ -133,7 +133,7 @@ std::string UnsignedLongLongDataStrategy::getData(GeneratingStrategy& strategy)
 		lower = 0;
 	if (strategy.upperBound.empty())
 		upper = ULLONG_MAX;
-	std::uniform_int_distribution<unsigned long long> dist(std::stoull(strategy.lowerBound), stoull(strategy.upperBound));
+	std::uniform_int_distribution<unsigned long long> dist(lower,upper);
 	return std::to_string(dist(rng));
 }
 long DataStrategy::calculateSeed(GeneratingStrategy& strategy)

@@ -50,7 +50,7 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 			GeneratingStrategy strategy;
 			if (!xmlStrategy.empty())
 			{
-				bool autoincrement = xmlStrategy.attribute("autoincrement").as_bool();
+				strategy.autoincrement = xmlStrategy.attribute("autoincrement").as_bool();
 
 				// Process faker strategy
 				xml_node faker = xmlStrategy.child("faker");
