@@ -1,8 +1,8 @@
-#include "DataStrategy.h"
-#include <random>
-#include <sstream>
 #include <iomanip>
 #include <limits.h>
+#include <random>
+#include <sstream>
+#include "DataStrategy.h"
 
 using namespace std;
 

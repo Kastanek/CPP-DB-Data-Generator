@@ -1,13 +1,13 @@
-#include "DatabaseService.h"
-#include<soci/soci.h>
-#include<soci/sqlite3/soci-sqlite3.h>
-#include<iostream>
-#include "xmlelements.h"
-#include "TableDataService.h"
 #include <chrono>
-#include<thread>
-#include "strategyContext.h"
+#include <iostream>
 #include <random>
+#include <soci/soci.h>
+#include <soci/sqlite3/soci-sqlite3.h>
+#include <thread>
+#include "DatabaseService.h"
+#include "Xmlelements.h"
+#include "StrategyContext.h"
+#include "TableDataService.h"
 
 using namespace std;
 using namespace soci;

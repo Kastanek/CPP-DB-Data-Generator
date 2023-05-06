@@ -1,12 +1,12 @@
 #pragma once
 
 #include <iostream>
+#include <ostream>
+#include <sstream>
 #include <string>
-#include "generatingStrategy.h"
-#include "xmlelements.h"
-#include<vector>
-#include<ostream>
-#include<sstream>
+#include <vector>
+#include "GeneratingStrategy.h"
+#include "Xmlelements.h"
 struct Column {
 
 	std::string name;

@@ -1,8 +1,8 @@
 #pragma once
 #include <map>
-#include<string>
-#include<memory>
-#include "dataStrategy.h"
+#include <memory>
+#include <string>
+#include "DataStrategy.h"
 /// <summary>
 /// Manages all the DataStrategies
 /// </summary>

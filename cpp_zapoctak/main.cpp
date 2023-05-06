@@ -1,12 +1,12 @@
-#include<soci/soci.h>
-#include<soci/sqlite3/soci-sqlite3.h>
-#include<iostream>
-#include <string>
+#include <iostream>
 #include "pugixml.hpp"
-#include "xmlelements.h"
-#include "generatingStrategy.h"
-#include "xmlParser.h"
+#include <soci/soci.h>
+#include <soci/sqlite3/soci-sqlite3.h>
+#include <string>
 #include "DatabaseService.h"
+#include "GeneratingStrategy.h"
+#include "Xmlelements.h"
+#include "XmlParser.h"
 //sqlite viewer https://inloop.github.io/sqlite-viewer/
 //https://sqliteviewer.app/
 using namespace std;

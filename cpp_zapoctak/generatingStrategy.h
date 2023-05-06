@@ -1,6 +1,6 @@
 #pragma once
-#include<string>
-#include<random>
+#include <random>
+#include <string>
 /// <summary>
 /// Configuration strategy parsed from XML for generating data that is passed to the DataStrategy classes to generate the data
 /// </summary>

@@ -1,10 +1,10 @@
 #pragma once
-#include "xmlelements.h"
-#include<vector>
-#include<string>
-#include<soci/soci.h>
-#include<soci/sqlite3/soci-sqlite3.h>
-#include<map>
+#include <map>
+#include <soci/soci.h>
+#include <soci/sqlite3/soci-sqlite3.h>
+#include <string>
+#include <vector>
+#include "Xmlelements.h"
 /// <summary>
 /// Service class responsible for tables creation, data insertion and post processing
 /// </summary>

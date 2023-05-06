@@ -1,8 +1,8 @@
 #pragma once
-#include "xmlelements.h"
-#include "strategyContext.h"
-#include<vector>
-#include<string>
+#include <string>
+#include <vector>
+#include "StrategyContext.h"
+#include "Xmlelements.h"
 
 /// <summary>
 /// Responsible for calculating Data to insert to a table

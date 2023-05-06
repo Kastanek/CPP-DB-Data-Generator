@@ -1,10 +1,10 @@
 #include <iostream>
-#include<string>
+#include <string>
 #include <vector>
-#include "xmlParser.h"
+#include "GeneratingStrategy.h"
 #include "pugixml.hpp"
-#include "xmlelements.h"
-#include "generatingStrategy.h"
+#include "Xmlelements.h"
+#include "XmlParser.h"
 using namespace std;
 using namespace pugi;
 bool XMLParser::parse(const char* path, vector<Table>& tables) {

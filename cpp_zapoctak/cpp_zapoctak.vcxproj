@@ -133,19 +133,19 @@
   <ItemGroup>
     <ClCompile Include="DatabaseService.cpp" />
     <ClCompile Include="DataStrategy.cpp" />
-    <ClCompile Include="strategyContext.cpp" />
-    <ClCompile Include="main.cpp" />
+    <ClCompile Include="StrategyContext.cpp" />
+    <ClCompile Include="Main.cpp" />
     <ClCompile Include="TableDataService.cpp" />
-    <ClCompile Include="xmlParser.cpp" />
+    <ClCompile Include="XmlParser.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DatabaseService.h" />
     <ClInclude Include="DataStrategy.h" />
-    <ClInclude Include="generatingStrategy.h" />
-    <ClInclude Include="strategyContext.h" />
+    <ClInclude Include="GeneratingStrategy.h" />
+    <ClInclude Include="StrategyContext.h" />
     <ClInclude Include="TableDataService.h" />
-    <ClInclude Include="xmlelements.h" />
-    <ClInclude Include="xmlParser.h" />
+    <ClInclude Include="Xmlelements.h" />
+    <ClInclude Include="XmlParser.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

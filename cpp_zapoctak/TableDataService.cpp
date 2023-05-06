@@ -1,9 +1,9 @@
-#include "TableDataService.h"
-#include "xmlelements.h"
-#include <vector>
-#include <string>
-#include "strategyContext.h"
 #include <memory>
+#include <string>
+#include <vector>
+#include "StrategyContext.h"
+#include "TableDataService.h"
+#include "Xmlelements.h"
 
 
 using namespace std;

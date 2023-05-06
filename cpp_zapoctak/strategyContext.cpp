@@ -1,6 +1,6 @@
-#include "strategyContext.h"
-#include<memory>
-#include<map>
+#include <map>
+#include <memory>
+#include "StrategyContext.h"
 
 
 StrategyContext::StrategyContext()
