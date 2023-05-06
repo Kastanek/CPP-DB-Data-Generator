@@ -29,7 +29,7 @@ soci::data_type DatabaseService::getDataType(const std::string& dataType)
 void DatabaseService::createTable(const Table& table, session& sql)
 {
 	sql.drop_table("Complex");
-	//sql.drop_table("Sorted");
+	sql.drop_table("SALARY");
 	ddl_type ddl = sql.create_table(table.name);
 	for (auto&& column : table.columns)
 	{

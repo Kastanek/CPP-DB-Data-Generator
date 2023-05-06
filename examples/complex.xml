@@ -18,7 +18,7 @@
                     <length>7</length>
                 </strategy>
             </column>
-            <column name="Surname" type="string" autogenerate="true">
+            <column name="Surname" type="string" clone="3" autogenerate="true">
                 <data>
                     <value>Tester</value>
                 </data>
@@ -62,13 +62,13 @@
                     <upperBound>10000</upperBound>
                 </strategy>
             </column>
-            <column name="All_inclusive" type="int" autogenerate="true">
+            <column name="Moves_Like_Jagger" type="int" autogenerate="true">
                 <data>
                     <value>1</value>
                 </data>
                 <strategy>
                     <nullPercent>
-                        10
+                        20
                     </nullPercent>
                     <uniquePercent>100</uniquePercent>
                     <lowerBound>0</lowerBound>

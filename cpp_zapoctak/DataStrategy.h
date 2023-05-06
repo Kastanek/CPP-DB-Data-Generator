@@ -17,6 +17,7 @@ public:
 	virtual std::string getData(GeneratingStrategy& strategy) = 0;
 protected:
 	long calculateSeed(GeneratingStrategy& strategy);
+	bool null(int nullPercent, std::mt19937& rng);
 };
 
 /// <summary>

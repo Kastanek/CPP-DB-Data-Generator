@@ -11,6 +11,8 @@ string IntegerDataStrategy::getData(GeneratingStrategy& strategy) {
 		return to_string(strategy.increment++);
 	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
+	if (null(strategy.nullPercent, rng))
+		return "";
 	int lower;
 	int upper;
 	if (strategy.lowerBound.empty())
@@ -30,6 +32,9 @@ string DoubleDataStrategy::getData(GeneratingStrategy& strategy) {
 	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
 
+	if (null(strategy.nullPercent, rng))
+		return "";
+
 	double lower;
 	double upper;
 	if (strategy.lowerBound.empty())
@@ -43,6 +48,10 @@ string DoubleDataStrategy::getData(GeneratingStrategy& strategy) {
 string StringDataStrategy::getData(GeneratingStrategy& strategy) {
 	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
+
+	if (null(strategy.nullPercent, rng))
+		return "";
+
 	const std::string charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 	// Create a distribution over the character set
 	std::uniform_int_distribution<int> dist(0, charset.size() - 1);
@@ -54,18 +63,13 @@ string StringDataStrategy::getData(GeneratingStrategy& strategy) {
 	}
 	return result;
 }
-
-string BooleanDataStrategy::getData(GeneratingStrategy& strategy) {
-	long seed = calculateSeed(strategy);
-	std::mt19937 rng(seed);
-	std::uniform_int_distribution<int> dist(0, 1);
-	bool value = dist(rng);
-	return value ? "true" : "false";
-}
-
 string DateDataStrategy::getData(GeneratingStrategy& strategy) {
 	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
+
+	if (null(strategy.nullPercent, rng))
+		return "";
+
 	// Extract lower and upper bounds as strings
 	std::string lowerBound = strategy.lowerBound;
 	std::string upperBound = strategy.upperBound;
@@ -110,6 +114,9 @@ std::string LongLongDataStrategy::getData(GeneratingStrategy& strategy)
 	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
 
+	if (null(strategy.nullPercent, rng))
+		return "";
+
 	long long lower;
 	long long upper;
 	if (strategy.lowerBound.empty())
@@ -127,6 +134,9 @@ std::string UnsignedLongLongDataStrategy::getData(GeneratingStrategy& strategy)
 	long seed = calculateSeed(strategy);
 	std::mt19937 rng(seed);
 
+	if (null(strategy.nullPercent, rng))
+		return "";
+
 	unsigned long long lower;
 	unsigned long long upper;
 	if (strategy.lowerBound.empty())
@@ -140,5 +150,11 @@ long DataStrategy::calculateSeed(GeneratingStrategy& strategy)
 {
 	long unique = (strategy.unique / 100.0) * strategy.records;
 	return strategy.getSeed(unique);
+}
+
+bool DataStrategy::null(int nullPercent, std::mt19937& rng)
+{
+	std::uniform_int_distribution<int> dist(0, 100);
+	return dist(rng) < nullPercent;
 }
 
