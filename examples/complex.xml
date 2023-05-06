@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<tables>
+    <table name="Complex" records="20" insertBy="100">
+        <columns>
+            <column name="ID" type="unsigned long long" autogenerate="true">
+                <strategy autoincrement="true">
+
+                </strategy>
+            </column>
+            <column name="Name" type="string" autogenerate="true">
+                <data>
+                    <value>Honza</value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        80
+                    </uniquePercent>
+                    <length>7</length>
+                </strategy>
+            </column>
+            <column name="Surname" type="string" autogenerate="true">
+                <data>
+                    <value>Tester</value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        90
+                    </uniquePercent>
+                    <length>10</length>
+                </strategy>
+            </column>
+            <column name="Birth" type="date" autogenerate="true">
+                <data>
+                    <value>1901-01-01</value>
+                </data>
+                <strategy>
+                    <uniquePercent>70</uniquePercent>
+                    <lowerBound>1945-01-01</lowerBound>
+                    <upperBound>2022-01-01</upperBound>
+                </strategy>
+            </column>
+            <column name="Country" type="string" autogenerate="true">
+                <data>
+                    <value></value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        60
+                    </uniquePercent>
+                    <length>3</length>
+                </strategy>
+            </column>
+            <column name="Salary" type="int" autogenerate="true">
+                <data>
+                    <value>666</value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        85
+                    </uniquePercent>
+                    <lowerBound>500</lowerBound>
+                    <upperBound>10000</upperBound>
+                </strategy>
+            </column>
+            <column name="All_inclusive" type="int" autogenerate="true">
+                <data>
+                    <value>1</value>
+                </data>
+                <strategy>
+                    <nullPercent>
+                        10
+                    </nullPercent>
+                    <uniquePercent>100</uniquePercent>
+                    <lowerBound>0</lowerBound>
+                    <upperBound>1</upperBound>
+                </strategy>
+            </column>
+        </columns>
+        <sql>CREATE TABLE SALARY AS SELECT * FROM COMPLEX ORDER BY SALARY DESC</sql>
+    </table>
+</tables>

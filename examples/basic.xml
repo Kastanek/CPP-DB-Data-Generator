@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<tables>
+    <table name="Basic" records="5">
+        <columns>
+            <column name="MyColumn" type="string">
+                <data>
+                    <value>First</value>
+                    <value>Second</value>
+                    <value></value>
+                    <value>Fourth</value>
+                </data>
+            </column>
+        </columns>
+    </table>
+</tables>

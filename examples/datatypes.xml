@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<tables>
+    <table name="Datatypes" records="2">
+        <columns>
+            <column name="StringColumn" type="string">
+                <data>
+                    <value>První řádek</value>
+                    <value>Druhý řádek</value>
+                </data>
+            </column>
+            <column name="IntColumn" type="int">
+                <data>
+                    <value>73</value>
+                    <value>42</value>
+                </data>
+            </column>
+            <column name="LongColumn" type="long">
+                <data>
+                    <value>424242424242424242</value>
+                    <value>-8787848458845159</value>
+                </data>
+            </column>
+            <column name="DoubleColumn" type="double">
+                <data>
+                    <value>3.14</value>
+                    <value>0.00000005</value>
+                </data>
+            </column>
+            <column name="LongLongColumn" type="long long">
+                <data>
+                    <value>-9223372036854775505</value>
+                    <value>9223372036854775505</value>
+                </data>
+            </column>
+            <column name="UnsignedLongLongColumn" type="unsigned long long">
+                <data>
+                    <value>0</value>
+                    <value>8446744073709551301</value>
+                </data>
+            </column>
+        </columns>
+    </table>
+</tables>

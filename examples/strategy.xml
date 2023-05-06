@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<tables>
+    <table name="Strategy" records="20">
+        <columns>
+            <column name="MyColumn" type="string" autogenerate="true">
+                <strategy>
+                    <length>12</length>
+                    <uniquePercent>50</uniquePercent>
+                    <nullPercent>10</nullPercent>
+                </strategy>
+            </column>
+        </columns>
+    </table>
+</tables>
