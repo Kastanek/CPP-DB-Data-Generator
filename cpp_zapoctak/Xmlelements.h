@@ -280,19 +280,72 @@ private:
 public:
 	Table(std::string name, int records, int insertBy, std::string postSql);
 
+	/// <summary>
+	/// Getter for name
+	/// </summary>
+	/// <returns>Neame of the table</returns>
 	std::string getName() const;
 
+	/// <summary>
+	/// Constructs and returns the insert query for the table that is used with prepared statement top insert the data
+	/// </summary>
+	/// <returns>string insertQuery</returns>
 	std::string getInsertQuery() const;
-	std::vector<Column>& getColumns();
+
+	/// <summary>
+	/// Getter for records
+	/// </summary>
+	/// <returns>Records in th table</returns>
 	int getRecords() const;
+
+	/// <summary>
+	/// Getter for insertBy
+	/// </summary>
+	/// <returns>The value of insertBy</returns>
 	int getInsertBy() const;
+
+	/// <summary>
+	/// Getter for postSql 
+	/// </summary>
+	/// <returns>Postprocessing query</returns>
 	const std::string& getPostSql() const;
+
+	/// <summary>
+	/// Adds and moves new column to the table
+	/// </summary>
+	/// <param name="column">Column object</param>
 	void addColumn(Column&& column);
+
+	/// <summary>
+	/// Set and moves the columns of the table
+	/// </summary>
+	/// <param name="columns">vector of Column objects</param>
 	void setColumns(std::vector<Column>&& columns);
+
+	/// <summary>
+	/// How many columns the table has
+	/// </summary>
+	/// <returns>Number of columns in the table</returns>
 	std::size_t size() const;
-	std::vector<Column>::const_iterator begin() const { return columns.cbegin(); }
-	std::vector<Column>::const_iterator end() const  { return columns.cend(); }
-	Column& operator[](std::size_t idx) { return columns[idx]; }
+
+	/// <summary>
+	/// Iterator to iterate throught the columns of the table
+	/// </summary>
+	/// <returns>begin</returns>
+	std::vector<Column>::const_iterator begin() const;
+
+	/// <summary>
+	/// Iterator to iterate throught the columns of the table
+	/// </summary>
+	/// <returns>end</returns>
+	std::vector<Column>::const_iterator end() const;
+
+	/// <summary>
+	/// For accesing the columns of the table
+	/// </summary>
+	/// <param name="idx">index of the column</param>
+	/// <returns>Column at index</returns>
+	Column& operator[](std::size_t idx);
 
 
 };
