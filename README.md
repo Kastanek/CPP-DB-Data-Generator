@@ -160,7 +160,7 @@ Pro zobrazení dat je nejjednodušší použít některý z webových SQLite vie
 ## Rozšiřitelnost pro jiné DB systémy
 Protože pro vytváření tabulek aplikace používá portable DDL queries, tak pro použití jiného databázového systému stačí změnit `backend_factory` nastavenou v [DatabaseService.cpp](./generator/DatabaseService.cpp), přidat potřebné dependencies do [vcpkg.json](./vcpkg.json) a aplikace bude fungovat.
 ## Příklady
-V adresáři `./examples` je připraveno několik příkladů použití. Doporučuji spuštění příkladu `allExamples.xml`, kde jsou všechny tabulky vygenerovány najednou a je možné porovnat s konfiguračními XML soubory.
+V adresáři `./examples` je připraveno několik příkladů použití. Doporučuji spuštění příkladu [allExamples.xml](./examples/allExamples.xml), kde jsou všechny tabulky vygenerovány najednou a je možné porovnat s konfiguračními XML soubory.
 
 ## Generování náhodných dat
 Pro zajištění unikátnosti se používá vhodně zvolený předpočítaný seed, který pro velké intervaly možných hodnot téměř jistě zaručuje přesný počet distinct hodnot zadaných v konfiguračním souboru. Pokud budeme generovat např. 100 čísel v intervalu 0-100, se 100% unikátností, je možné, že počet distinct hodnot bude lehce nižší.
