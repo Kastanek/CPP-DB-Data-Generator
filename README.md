@@ -3,7 +3,7 @@
 Aplikace slouží pro vkládání a generování dat do databáze z předaného konfiguračního XML souboru.
 Může být vhodná pro rychlé vygenerování dat různých vlastností pro testování aplikací pracujících s různorodými daty. Program umí vložit do databáze definovaná data, případně nadefinovat způsob generování dat.
 
-Aplikace je napsána v jazyce C++ a používá [vcpkg](https://vcpkg.io/en/) package manager
+Aplikace je napsána v jazyce C++ 17, používá [vcpkg](https://vcpkg.io/en/) package manager a [MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild?view=vs-2022) build system.
 
 ### Knihovny
 Aplikace používá následující externí knihovny
@@ -13,7 +13,8 @@ Aplikace používá následující externí knihovny
 - [sqlite3](https://github.com/sqlite/sqlite) - relační databázový systém, který poskytuje funkcionalitu pro ukládání, organizování a správu dat v relačních tabulkách bez nutnosti připojení k databázovému serveru
 
 ## Spuštění aplikace
-
+### Windows (x64)
+Aplikaci je třeba nejprve zkompilovat, to lze provést z rootu projektu příkazem `msbuild.exe ./cpp_zapoctak.sln /p:Configuration=Release /p:Platform=x64`
 ## Dokumentace
 Dokumentaci je možno vygenerovat pomocí [doxygenu](https://www.doxygen.nl/). V rootu projektu se nachází [Doxyfile](./Doxyfile), příkaz `doxygen Doxyfile` vytvoří adresář `docs`, v němž se nachází adresář `html` obsahující soubor `index.html`, který stačí otevřít v prohlížeči.
 ## XML dokument
@@ -22,8 +23,8 @@ Dokumentaci je možno vygenerovat pomocí [doxygenu](https://www.doxygen.nl/). V
 Šablona konfiguračního XML souboru se nachází ve složce `template` v souboru [configuration.xml](./template/configuration.xml)
 
 ### Schema
-V adresáři `schema/` se nachází validační [XML schema](./schema/schema.xsd) proti jemuž je před spuštěním aplikace vhodné konfigurační XML soubor zvalidovat, jelikož může poskytnout lepší chybové hlášky.
-Pro validaci je nejvhodnější schema nalinkovat na konkrétní `.xml`soubor, tak jak je tomu v [template](./template/configuration.xml).
+V adresáři `schema/` se nachází validační [XML schema](./schema/schema.xsd) proti jemuž je před spuštěním aplikace vhodné konfigurační XML soubor zvalidovat.
+Pro validaci je nejvhodnější schema nalinkovat na konkrétní `.xml`soubor, tak jak je tomu v [template](./template/configuration.xml). Při použití vhodného IDE s rozšířením pro XML se bude konfigurační XML file validovat v reálném čase.
 Do tagu `<tables>` stačí přidat následující atributy s cestou k [XML schematu](./schema/schema.xsd) :
 ```xml
 <tables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -50,9 +51,8 @@ Struktura XML dokumentu je následující:
                     <uniquePercent></uniquePercent>
                 </strategy>
             </column>
-
         </columns>
-        <sqlpostprocessing></sqlpostprocessing>
+        <sql</sql>
 
     </table>
     <table>
@@ -67,9 +67,9 @@ Struktura XML dokumentu je následující:
 ### `<table>`
 - tag pro specifikaci jednotlivých tabulek
 - obsahuje následující atributy
-    - `name` – jméno tabulky – pokud není atribut uveden, zvolí se defaultně jméno "Table`i`", kde `i` je pořadové číslo tabulky v XML dokumentu
+    - `name` – jméno tabulky – povinný atribut
     - `records` – počet záznamů (řádků), které má tabulka obsahovat – povinný atribut
-    - `insertBy` – udává po kolika řádcích se bude do tabulky vkládat (pomocí jednoho INSERT příkazu)
+    - `insertBy` – udává po kolika řádcích se bude do tabulky vkládat (pomocí transakce)
 - obsahuje list sloupců `<columns>`
 
 ### `<columns>`
@@ -80,7 +80,7 @@ Struktura XML dokumentu je následující:
 - obsahuje následující atributy:
     - `name`
         - jméno sloupce
-        - pokud není uvedeno, zvolí se automaticky "Column`i`", kdy i je pořadové číslo sloupce v tabulce"
+        - povinný atribut
     - `type`
         - datový typ sloupce
         - podporované možnosti jsou:
@@ -128,7 +128,7 @@ Struktura XML dokumentu je následující:
         - udává horní hranici pro číselné typy a datumy
 
 
-### `<sqlpostprocessing>`
+### `<sql>`
 - obsahuje SQL query, která se má vykonat po vygenerování tabulky
 
 ## Zobrazení vygenerovaných dat
@@ -137,7 +137,7 @@ Pro zobrazení dat je nejjednodušší použít některý z webových SQLite vie
 ## Rozšiřitelnost
 
 ## Příklady
-V adresáři `./src/main/examples` je připraveno několik příkladů použití. Doporučuji spuštění příkladu `allExamples.xml`, kde jsou všechny tabulky vygenerovány najednou a je možné porovnat s konfiguračními XML soubory.
+V adresáři `./examples` je připraveno několik příkladů použití. Doporučuji spuštění příkladu `allExamples.xml`, kde jsou všechny tabulky vygenerovány najednou a je možné porovnat s konfiguračními XML soubory.
 
 ## Princip ukládání dat
 

@@ -20,7 +20,6 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 	}
 
 	xml_node xmlTables = doc.child("tables");
-	int i = 1;
 	for (xml_node xmlTable = xmlTables.child("table"); xmlTable; xmlTable = xmlTable.next_sibling("table"))
 	{
 		Table table(
