@@ -66,7 +66,7 @@ private:
 	/// </summary>
 	std::string lowerBound;
 public:
-	GeneratingStrategy() {}
+	GeneratingStrategy();
 	GeneratingStrategy(bool autoincrement,int nullPercent,int uniquePercent,int length, int records,std::string upperBound,std::string lowerBound);
 	/// <summary>
 	/// Calculates the seed for random number generator based on the percent of unique values

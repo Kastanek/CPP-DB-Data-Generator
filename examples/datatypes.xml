@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <tables>
-    <table name="Datatypes" records="2">
+    <table name="Datatypes" records="5">
         <columns>
-            <column name="StringColumn" type="string">
+            <column name="StringColumn" autogenerate="true" type="string">
                 <data>
-                    <value>První řádek</value>
-                    <value>Druhý řádek</value>
+                    <value>First</value>
+                    <value>Second</value>
                 </data>
             </column>
-            <column name="IntColumn" type="int">
+            <column name="IntColumn" autogenerate="true" type="int">
                 <data>
                     <value>73</value>
                     <value>42</value>
                 </data>
             </column>
-            <column name="LongColumn" type="long">
-                <data>
-                    <value>424242424242424242</value>
-                    <value>-8787848458845159</value>
-                </data>
-            </column>
-            <column name="DoubleColumn" type="double">
+            <column name="DoubleColumn" autogenerate="true" type="double">
                 <data>
                     <value>3.14</value>
                     <value>0.00000005</value>
                 </data>
             </column>
-            <column name="LongLongColumn" type="long long">
+            <column name="LongLongColumn" autogenerate="true" type="long long">
                 <data>
-                    <value>-9223372036854775505</value>
-                    <value>9223372036854775505</value>
+                    <value>-9223372036</value>
+                    <value>9223372036855</value>
                 </data>
             </column>
-            <column name="UnsignedLongLongColumn" type="unsigned long long">
+            <column name="DateColumn" autogenerate="true" type="date">
+                <data>
+                    <value>1998-10-04</value>
+                    <value>2023-05-05</value>
+                </data>
+            </column>
+            <column name="UnsignedLongLongColumn" autogenerate="true" type="unsigned long long">
                 <data>
                     <value>0</value>
                     <value>8446744073709551301</value>

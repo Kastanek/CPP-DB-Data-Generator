@@ -20,12 +20,13 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 	}
 
 	xml_node xmlTables = doc.child("tables");
+	int i = 1;
 	for (xml_node xmlTable = xmlTables.child("table"); xmlTable; xmlTable = xmlTable.next_sibling("table"))
 	{
 		Table table(
-			xmlTable.attribute("name").as_string(),
+			xmlTable.attribute("name").as_string("MyTable"),
 			xmlTable.attribute("records").as_int(),
-			xmlTable.attribute("insertBy").as_int(),
+			xmlTable.attribute("insertBy").as_int(10000),
 			xmlTable.child_value("sql")
 		);
 
@@ -33,17 +34,17 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 		// Process columns
 		xml_node xmlColumns = xmlTable.child("columns");
 
+		// Process column data and strategy
 		for (xml_node xmlColumn = xmlColumns.child("column"); xmlColumn; xmlColumn = xmlColumn.next_sibling("column"))
 		{
 			Column column(
 				xmlColumn.attribute("name").as_string(),
-				xmlColumn.attribute("type").as_string(),
+				xmlColumn.attribute("type").as_string("string"),
 				xmlColumn.attribute("nullable").as_bool(true),
-				xmlColumn.attribute("autogenerate").as_bool(),
-				xmlColumn.attribute("clone").as_int()
+				xmlColumn.attribute("autogenerate").as_bool(false),
+				xmlColumn.attribute("clone").as_int(1)
 			);
 
-			// Process column data and strategy
 			xml_node xmlData = xmlColumn.child("data");
 			for (xml_node xmlValue = xmlData.child("value"); xmlValue; xmlValue = xmlValue.next_sibling("value"))
 			{
@@ -53,26 +54,24 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 			}
 
 			xml_node xmlStrategy = xmlColumn.child("strategy");
-			if (!xmlStrategy.empty())
-			{
 
-				// Process strategies
 
-				GeneratingStrategy strategy(
-					xmlStrategy.attribute("autoincrement").as_bool(),
-					xmlStrategy.child("nullPercent").text().as_int(),
-					xmlStrategy.child("uniquePercent").text().as_int(),
-					xmlStrategy.child("length").text().as_int(),
-					table.getRecords(),
-					xmlStrategy.child("upperBound").text().get(),
-					xmlStrategy.child("lowerBound").text().get()
-				);
+			// Process strategies
 
-				column.setStrategy(move(strategy));
-				cout << xmlStrategy.child("uniquePercent").text().as_int() << endl;
+			GeneratingStrategy strategy(
+				xmlStrategy.attribute("autoincrement").as_bool(false),
+				xmlStrategy.child("nullPercent").text().as_int(0),
+				xmlStrategy.child("uniquePercent").text().as_int(100),
+				xmlStrategy.child("length").text().as_int(8),
+				table.getRecords(),
+				xmlStrategy.child("upperBound").text().get(),
+				xmlStrategy.child("lowerBound").text().get()
+			);
 
-				// process other strategies
-			}
+			column.setStrategy(move(strategy));
+
+			// process other strategies
+
 
 
 			column.initStrategySeed();

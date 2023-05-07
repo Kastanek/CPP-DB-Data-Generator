@@ -28,8 +28,6 @@ soci::data_type DatabaseService::getDataType(const std::string& dataType)
 }
 void DatabaseService::createTable(const Table& table, session& sql)
 {
-	sql.drop_table("Complex");
-	//sql.drop_table("SALARY");
 	ddl_type ddl = sql.create_table(table.getName());
 	for (auto&& column : table)
 	{
@@ -48,17 +46,16 @@ void DatabaseService::insertData(const Table& table, session& sql)
 	auto insertQuery = table.getInsertQuery();
 	soci::statement stmt = (sql.prepare << insertQuery);
 	int insertBy = table.getInsertBy() > table.getInsertBy() ? table.getRecords() : table.getInsertBy();
-	cout << insertBy << endl;
 
 	vector<string> values;
-	cout<<"Inserting "<<table.getRecords()<<" records into table " << table.getName() << endl;
-	int toInsert=table.getRecords();
+	cout << "Inserting " << table.getRecords() << " records into table " << table.getName() << endl;
+	int toInsert = table.getRecords();
 	for (int row = 0; row < table.getRecords(); row += insertBy) {
 		transaction tr(sql);
 		{
 			values.reserve(table.size());
 			for (int i = 0; i < insertBy; i++) {
-				if (i >= table.getRecords()) break;
+				if (row+i >= table.getRecords()) break;
 				for (int column = 0; column < table.size(); column++) {
 
 					values.push_back(service.getData(row + i, column));
@@ -77,31 +74,35 @@ void DatabaseService::insertData(const Table& table, session& sql)
 			}
 		}
 		tr.commit();
-		toInsert-=insertBy;
-		cout << "Transaction of " <<insertBy <<" records was performed, " <<toInsert<<" records remain to insert"<<endl;
+		cout << "Transaction of " << (toInsert > insertBy ? insertBy : toInsert) << " records was performed";
+		toInsert -= insertBy;
+		if (toInsert > 0)
+			cout << ", " << toInsert << " records remain to insert" << endl;
 	}
-	cout << endl;
-	cout<<"Data for table " << table.getName() << " were succesfully inserted" << endl;
+	cout << endl << endl;
+	cout << "Data for table " << table.getName() << " were succesfully inserted" << endl;
 }
 
 void DatabaseService::postProcessing(const Table& table, soci::session& sql)
 {
+	if (table.getPostSql().empty()) return;
 	sql << table.getPostSql();
 }
 
 
 
-void DatabaseService::createTables(const std::vector<Table>& tables)
+void DatabaseService::createTables(const std::vector<Table>& tables, const std::string& databaseString)
 {
 	auto start = chrono::high_resolution_clock::now();
 
-	
+
 	for (auto&& table : tables) {
 		try {
-			session sql(backEnd, "../data/mydatabase2.db");
-			createTable(table,sql);
-			insertData(table,sql);
-			postProcessing(table,sql);
+			session sql(backEnd, databaseString);
+			createTable(table, sql);
+			insertData(table, sql);
+			postProcessing(table, sql);
+			cout << endl;
 		}
 		catch (std::exception const& e)
 		{

@@ -73,7 +73,7 @@
                             </xs:element>
                             <xs:element name="sql" type="xs:string" minOccurs="0"/>
                         </xs:sequence>
-                        <xs:attribute name="name" type="xs:string" use="optional"/>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
                         <xs:attribute name="records" type="xs:positiveInteger" use="required"/>
                         <xs:attribute name="insertBy" type="xs:positiveInteger" use="optional" default="1000"/>
                     </xs:complexType>

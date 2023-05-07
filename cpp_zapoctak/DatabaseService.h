@@ -60,5 +60,6 @@ public:
 	/// Is the entry point for the DatabaseService class
 	/// </summary>
 	/// <param name="tables">vector of Table objects to insert to a database</param>
-	void createTables(const std::vector<Table>& tables);
+	/// <param name="databaseString">databse configuration string</param>
+	void createTables(const std::vector<Table>& tables, const std::string & databaseString);
 };

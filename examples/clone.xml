@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <tables>
-    <table name="MyTable" records="20">
+    <table name="Clone" records="20">
         <columns>
             <column name="MyColumn" type="string" autogenerate="true" clone="5">
                 <strategy>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<tables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../schema/schema.xsd">
+    <table name="Basic" records="5">
+        <columns>
+            <column name="MyColumn" type="string">
+                <data>
+                    <value>First</value>
+                    <value>Second</value>
+                    <value></value>
+                    <value>Fourth</value>
+                </data>
+            </column>
+        </columns>
+    </table>
+    <table name="Clone" records="20">
+        <columns>
+            <column name="MyColumn" type="string" autogenerate="true" clone="5">
+                <strategy>
+                    <length>12</length>
+                    <uniquePercent>50</uniquePercent>
+                    <nullPercent>10</nullPercent>
+                </strategy>
+            </column>
+        </columns>
+    </table>
+    <table name="Datatypes" records="5">
+        <columns>
+            <column name="StringColumn" autogenerate="true" type="string">
+                <data>
+                    <value>První řádek</value>
+                    <value>Druhý řádek</value>
+                </data>
+            </column>
+            <column name="IntColumn" autogenerate="true" type="int">
+                <data>
+                    <value>73</value>
+                    <value>42</value>
+                </data>
+            </column>
+            <column name="LongColumn" autogenerate="true" type="long">
+                <data>
+                    <value>424242424242424242</value>
+                    <value>-8787848458845159</value>
+                </data>
+            </column>
+            <column name="DoubleColumn" autogenerate="true" type="double">
+                <data>
+                    <value>3.14</value>
+                    <value>0.00000005</value>
+                </data>
+            </column>
+            <column name="LongLongColumn" autogenerate="true" type="long long">
+                <data>
+                    <value>-9223372036854775505</value>
+                    <value>9223372036854775505</value>
+                </data>
+            </column>
+            <column name="UnsignedLongLongColumn" autogenerate="true" type="unsigned long long">
+                <data>
+                    <value>0</value>
+                    <value>8446744073709551301</value>
+                </data>
+            </column>
+        </columns>
+    </table>
+    <table name="Strategy" records="20">
+        <columns>
+            <column name="MyColumn" type="string" autogenerate="true">
+                <strategy>
+                    <length>12</length>
+                    <uniquePercent>50</uniquePercent>
+                    <nullPercent>10</nullPercent>
+                </strategy>
+            </column>
+        </columns>
+    </table>
+    <table name="Complex" records="200000" insertBy="20000">
+        <columns>
+            <column name="ID" type="unsigned long long" autogenerate="true">
+                <strategy autoincrement="true">
+
+                </strategy>
+            </column>
+            <column name="Name" type="string" autogenerate="true">
+                <data>
+                    <value>Honza</value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        80
+                    </uniquePercent>
+                    <length>7</length>
+                </strategy>
+            </column>
+            <column name="Surname" type="string" clone="3" autogenerate="true">
+                <data>
+                    <value>Tester</value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        90
+                    </uniquePercent>
+                    <length>10</length>
+                </strategy>
+            </column>
+            <column name="Birth" type="date" autogenerate="true">
+                <data>
+                    <value>1901-01-01</value>
+                </data>
+                <strategy>
+                    <uniquePercent>70</uniquePercent>
+                    <lowerBound>1945-01-01</lowerBound>
+                    <upperBound>2022-01-01</upperBound>
+                </strategy>
+            </column>
+            <column name="Country" type="string" autogenerate="true">
+                <data>
+                    <value></value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        60
+                    </uniquePercent>
+                    <length>3</length>
+                </strategy>
+            </column>
+            <column name="Salary" type="int" autogenerate="true">
+                <data>
+                    <value>666</value>
+                </data>
+                <strategy>
+                    <uniquePercent>
+                        100
+                    </uniquePercent>
+                    <lowerBound>500</lowerBound>
+                    <upperBound>10000</upperBound>
+                </strategy>
+            </column>
+            <column name="Moves_Like_Jagger" type="int" autogenerate="true">
+                <data>
+                    <value>1</value>
+                </data>
+                <strategy>
+                    <nullPercent>
+                        20
+                    </nullPercent>
+                    <uniquePercent>100</uniquePercent>
+                    <lowerBound>0</lowerBound>
+                    <upperBound>1</upperBound>
+                </strategy>
+            </column>
+        </columns>
+        <sql>CREATE TABLE SALARY AS SELECT * FROM COMPLEX ORDER BY SALARY DESC</sql>
+    </table>
+</tables>

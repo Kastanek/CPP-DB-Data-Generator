@@ -16,14 +16,19 @@ string IntegerDataStrategy::getData(GeneratingStrategy& strategy) {
 		return "";
 	int lower;
 	int upper;
-	if (strategy.getLowerBound().empty())
-		lower = INT_MIN;
-	else
-		lower = stoi(strategy.getLowerBound());
-	if (strategy.getUpperBound().empty())
-		upper = INT_MAX;
-	else
-		upper = stoi(strategy.getUpperBound());
+	try {
+		if (strategy.getLowerBound().empty())
+			lower = INT_MIN;
+		else
+			lower = stoi(strategy.getLowerBound());
+		if (strategy.getUpperBound().empty())
+			upper = INT_MAX;
+		else
+			upper = stoi(strategy.getUpperBound());
+	}
+	catch (std::exception) {
+		throw std::invalid_argument("Invalid lower or upper bound for integer data type");
+	}
 
 
 
@@ -40,14 +45,19 @@ string DoubleDataStrategy::getData(GeneratingStrategy& strategy) {
 
 	double lower;
 	double upper;
-	if (strategy.getLowerBound().empty())
-		lower = INT_MIN;
-	else
-		lower = stod(strategy.getLowerBound());
-	if (strategy.getUpperBound().empty())
-		upper = INT_MAX;
-	else
-		upper = stod(strategy.getUpperBound());
+	try {
+		if (strategy.getLowerBound().empty())
+			lower = INT_MIN;
+		else
+			lower = stod(strategy.getLowerBound());
+		if (strategy.getUpperBound().empty())
+			upper = INT_MAX;
+		else
+			upper = stod(strategy.getUpperBound());
+	}
+	catch (exception) {
+		throw invalid_argument("Invalid lower or upper bound for double data type");
+	}
 	std::uniform_real_distribution<double> dist(lower, upper);
 	return std::to_string(dist(rng));
 }
@@ -81,8 +91,20 @@ string DateDataStrategy::getData(GeneratingStrategy& strategy) {
 	std::string lowerBound = strategy.getLowerBound();
 	std::string upperBound = strategy.getUpperBound();
 	// Parse lower and upper bounds as dates
-	std::tm lowerDate = parseDate(lowerBound);
-	std::tm upperDate = parseDate(upperBound);
+	if (lowerBound.empty())
+		lowerBound = "1900-01-01";
+	if (upperBound.empty())
+		upperBound = "2100-01-01";
+	tm lowerDate{ 0 };
+	tm upperDate{ 0 };
+	try {
+		lowerDate = parseDate(lowerBound);
+		upperDate = parseDate(upperBound);
+	}
+	catch (exception)
+	{
+		throw std::invalid_argument("Invalid lower or upper bound for date data type");
+	}
 	// Convert lower and upper bounds to time_t values
 	std::time_t lowerTime = std::mktime(&lowerDate);
 	std::time_t upperTime = std::mktime(&upperDate);
@@ -91,27 +113,30 @@ string DateDataStrategy::getData(GeneratingStrategy& strategy) {
 
 	// Generate a random time_t value
 	std::time_t randomTime = dist(rng);
-	//std::cout << randomTime<<std::endl;
 	std::tm result = {};
 	localtime_s(&result, &randomTime);
 	std::ostringstream s;
 	s << std::put_time(&result, "%Y-%m-%d");
-	//std::cout << s.str();
 	return s.str();
 
 }
 
 std::tm DateDataStrategy::parseDate(const std::string& dateStr) {
-	std::tm date = { 0 };
-	std::istringstream ss(dateStr);
-	std::string token;
-	std::getline(ss, token, '-');
-	date.tm_year = std::stoi(token) - 1900;
-	std::getline(ss, token, '-');
-	date.tm_mon = std::stoi(token);
-	std::getline(ss, token, '-');
-	date.tm_mday = std::stoi(token);
-	return date;
+	try {
+		std::tm date = { 0 };
+		std::istringstream ss(dateStr);
+		std::string token;
+		std::getline(ss, token, '-');
+		date.tm_year = std::stoi(token) - 1900;
+		std::getline(ss, token, '-');
+		date.tm_mon = std::stoi(token);
+		std::getline(ss, token, '-');
+		date.tm_mday = std::stoi(token);
+		return date;
+	}
+	catch (exception) {
+		throw invalid_argument("Invalid date format: " + dateStr);
+	}
 }
 
 std::string LongLongDataStrategy::getData(GeneratingStrategy& strategy)
@@ -126,15 +151,19 @@ std::string LongLongDataStrategy::getData(GeneratingStrategy& strategy)
 
 	long long lower;
 	long long upper;
-	if (strategy.getLowerBound().empty())
-		lower = LLONG_MIN;
-	else
-		lower = stoll(strategy.getLowerBound());
-	if (strategy.getUpperBound().empty())
-		upper = LLONG_MAX;
-	else
-		upper = stoll(strategy.getUpperBound());
-
+	try {
+		if (strategy.getLowerBound().empty())
+			lower = LLONG_MIN;
+		else
+			lower = stoll(strategy.getLowerBound());
+		if (strategy.getUpperBound().empty())
+			upper = LLONG_MAX;
+		else
+			upper = stoll(strategy.getUpperBound());
+	}
+	catch (exception) {
+		throw std::invalid_argument("Invalid lower or upper bound for long long data type");
+	}
 	std::uniform_int_distribution<long long> dist(lower, upper);
 	return std::to_string(dist(rng));
 }
@@ -151,15 +180,19 @@ std::string UnsignedLongLongDataStrategy::getData(GeneratingStrategy& strategy)
 
 	unsigned long long lower;
 	unsigned long long upper;
-	if (strategy.getLowerBound().empty())
-		lower = 0;
-	else
-		lower = stoull(strategy.getLowerBound());
-	if (strategy.getUpperBound().empty())
-		upper = ULLONG_MAX;
-	else
-		upper = stoull(strategy.getUpperBound());
-
+	try {
+		if (strategy.getLowerBound().empty())
+			lower = 0;
+		else
+			lower = stoull(strategy.getLowerBound());
+		if (strategy.getUpperBound().empty())
+			upper = ULLONG_MAX;
+		else
+			upper = stoull(strategy.getUpperBound());
+	}
+	catch (exception) {
+		throw std::invalid_argument("Invalid lower or upper bound for unsigned long long data type");
+	}
 	std::uniform_int_distribution<unsigned long long> dist(lower, upper);
 	return std::to_string(dist(rng));
 }

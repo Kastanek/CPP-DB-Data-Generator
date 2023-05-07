@@ -30,7 +30,6 @@ string Table::getInsertQuery() const {
 	}
 
 	oss << ")";
-	cout << oss.str();
 	return oss.str();
 }
 
@@ -130,9 +129,8 @@ void Column::addData(string&& d)
 
 void GeneratingStrategy::initSeed()
 {
-	/*std::random_device rd;
-	sessionseed = rd();*/
-	sessionseed = 0;
+	std::random_device rd;
+	sessionseed = rd();
 }
 void Column::initStrategySeed()
 {
