@@ -57,7 +57,7 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 			{
 
 				// Process strategies
-				
+
 				GeneratingStrategy strategy(
 					xmlStrategy.attribute("autoincrement").as_bool(),
 					xmlStrategy.child("nullPercent").text().as_int(),
@@ -66,17 +66,27 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 					table.getRecords(),
 					xmlStrategy.child("upperBound").text().get(),
 					xmlStrategy.child("lowerBound").text().get()
-					);
+				);
 
 				column.setStrategy(move(strategy));
 				cout << xmlStrategy.child("uniquePercent").text().as_int() << endl;
 
 				// process other strategies
 			}
+
+
+			column.initStrategySeed();
 			table.addColumn(move(column));
+
+			for (int i = 1; i < column.getClone(); i++) {
+				Column clone(column);
+				clone.setCloneName(i + 1);
+				clone.initStrategySeed();
+				table.addColumn(move(clone));
+			}
 		}
 
-		
+
 		// process SQL post-processing
 		tables.push_back(move(table));
 	}

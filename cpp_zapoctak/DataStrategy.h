@@ -15,6 +15,7 @@ public:
 	/// <param name="strategy"></param>
 	/// <returns>string representation of the data to insert to the database</returns>
 	virtual std::string getData(GeneratingStrategy& strategy) = 0;
+
 protected:
 	long calculateSeed(GeneratingStrategy& strategy);
 	bool null(int nullPercent, std::mt19937& rng);
@@ -27,6 +28,7 @@ class IntegerDataStrategy : public DataStrategy {
 public:
 	std::string getData(GeneratingStrategy& strategy) override;
 };
+
 /// <summary>
 /// Strategy for generating double data
 /// </summary>
@@ -34,6 +36,7 @@ class DoubleDataStrategy : public DataStrategy {
 public:
 	std::string getData(GeneratingStrategy& strategy) override;
 };
+
 /// <summary>
 /// Strategy for generating string data
 /// </summary>
@@ -55,6 +58,7 @@ private:
 	/// </summary>
 	std::tm parseDate(const std::string& dateStr);
 };
+
 /// <summary>
 /// Strategy for generating long long data
 /// </summary>
@@ -62,6 +66,7 @@ class LongLongDataStrategy :public DataStrategy {
 public:
 	std::string getData(GeneratingStrategy& strategy) override;
 };
+
 /// <summary>
 /// Strategy for generating unsigned long long data
 /// </summary>

@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "Xmlelements.h"
+
 /// <summary>
 /// Responsible for parsing the XML configuration file
 /// </summary>

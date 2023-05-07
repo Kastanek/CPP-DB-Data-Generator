@@ -13,17 +13,21 @@ private:
 	/// Table to generate the data for
 	/// </summary>
 	Table table;
+
 	/// <summary>
 	/// Strategy context managing defined startegies
 	/// </summary>
 	/// <param name="table"></param>
 	StrategyContext strategyContext;
+
 	const std::string EMPTY="";
+
 public:
 	/// <summary>
 	/// Constructor taking the table to generate the data for
 	/// </summary>
 	TableDataService(const Table& table);
+
 	/// <summary>
 	/// Generates the data for the table in a cell at given row and column index
 	/// Uses either the data or the strategy provided in XML configuration file.

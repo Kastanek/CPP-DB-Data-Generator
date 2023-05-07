@@ -4,7 +4,7 @@
 #include <vector>
 
 using namespace std;
-Table::Table(string name, int records, int insertBy,string postSql):name(name),records(records),insertBy(insertBy),postSql(postSql)
+Table::Table(string name, int records, int insertBy, string postSql) :name(name), records(records), insertBy(insertBy), postSql(postSql)
 {}
 string Table::getName() const
 {
@@ -34,10 +34,6 @@ string Table::getInsertQuery() const {
 	return oss.str();
 }
 
-std::vector<Column>& Table::getColumns()
-{
-	return columns;
-}
 
 int Table::getRecords() const
 {
@@ -85,11 +81,27 @@ Column& Table::operator[](std::size_t idx)
 	return columns[idx];
 }
 
-Column::Column(const Column& other) :name(other.name),dataType(other.dataType),nullable(other.nullable),autogenerate(other.autogenerate),clone(other.clone),data(other.data),strategy(other.strategy)
+void Table::process()
+{
+	vector<Column> newColumns;
+	for (auto&& c : columns) {
+		c.initStrategySeed();
+		newColumns.push_back(c);
+		for (int i = 1; i < c.getClone(); i++) {
+			Column clone(c);
+			clone.setCloneName(i + 1);
+			clone.initStrategySeed();
+			newColumns.push_back(clone);
+		}
+	}
+	columns = newColumns;
+}
+
+Column::Column(const Column& other) :name(other.name), dataType(other.dataType), nullable(other.nullable), autogenerate(other.autogenerate), clone(other.clone), data(other.data), strategy(other.strategy)
 {}
 
 Column::Column(std::string name, std::string dataType, bool nullable, bool autogenerate, int clone) :
-	name(name), dataType(dataType), nullable(nullable), autogenerate(autogenerate), clone(clone){}
+	name(name), dataType(dataType), nullable(nullable), autogenerate(autogenerate), clone(clone) {}
 
 const string& Column::getName() const
 {
@@ -121,15 +133,11 @@ const std::string& Column::getDataType() const
 	return dataType;
 }
 
- GeneratingStrategy& Column::getStrategy() 
+GeneratingStrategy& Column::getStrategy()
 {
 	return strategy;
 }
 
-const std::vector<std::string>& Column::getData() const
-{
-	return data;
-}
 
 void Column::addData(string&& d)
 {
@@ -172,7 +180,7 @@ const std::string& Column::operator[](std::size_t idx) const
 	return data[idx];
 }
 
-GeneratingStrategy::GeneratingStrategy(bool autoincrement, int nullPercent, int uniquePercent, int length, int records, std::string upperBound, std::string lowerBound):
+GeneratingStrategy::GeneratingStrategy(bool autoincrement, int nullPercent, int uniquePercent, int length, int records, std::string upperBound, std::string lowerBound) :
 	autoincrement(autoincrement), nullPercent(nullPercent), uniquePercent(uniquePercent), length(length), records(records), upperBound(upperBound), lowerBound(lowerBound), increment(0)
 {}
 

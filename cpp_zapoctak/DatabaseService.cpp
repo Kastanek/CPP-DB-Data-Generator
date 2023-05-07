@@ -51,6 +51,8 @@ void DatabaseService::insertData(const Table& table, session& sql)
 	cout << insertBy << endl;
 
 	vector<string> values;
+	cout<<"Inserting "<<table.getRecords()<<" records into table " << table.getName() << endl;
+	int toInsert=table.getRecords();
 	for (int row = 0; row < table.getRecords(); row += insertBy) {
 		transaction tr(sql);
 		{
@@ -75,7 +77,8 @@ void DatabaseService::insertData(const Table& table, session& sql)
 			}
 		}
 		tr.commit();
-		cout << "Transaction of " <<insertBy <<" records was performed" << endl;
+		toInsert-=insertBy;
+		cout << "Transaction of " <<insertBy <<" records was performed, " <<toInsert<<" records remain to insert"<<endl;
 	}
 	cout << endl;
 	cout<<"Data for table " << table.getName() << " were succesfully inserted" << endl;
