@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string>
-#include "GeneratingStrategy.h"
+#include "Xmlelements.h"
 
 /// <summary>
 /// Base class for data generation strategies
@@ -42,10 +42,6 @@ public:
 	std::string getData(GeneratingStrategy& strategy) override;
 };
 
-class BooleanDataStrategy : public DataStrategy {
-public:
-	std::string getData(GeneratingStrategy& strategy) override;
-};
 /// <summary>
 /// Strategy for generating date data
 /// </summary>
@@ -59,10 +55,16 @@ private:
 	/// </summary>
 	std::tm parseDate(const std::string& dateStr);
 };
+/// <summary>
+/// Strategy for generating long long data
+/// </summary>
 class LongLongDataStrategy :public DataStrategy {
 public:
 	std::string getData(GeneratingStrategy& strategy) override;
 };
+/// <summary>
+/// Strategy for generating unsigned long long data
+/// </summary>
 class UnsignedLongLongDataStrategy :public DataStrategy {
 public:
 	std::string getData(GeneratingStrategy& strategy) override;

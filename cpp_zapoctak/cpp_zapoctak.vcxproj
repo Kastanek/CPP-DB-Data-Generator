@@ -136,12 +136,12 @@
     <ClCompile Include="StrategyContext.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="TableDataService.cpp" />
+    <ClCompile Include="Xmlelements.cpp" />
     <ClCompile Include="XmlParser.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DatabaseService.h" />
     <ClInclude Include="DataStrategy.h" />
-    <ClInclude Include="GeneratingStrategy.h" />
     <ClInclude Include="StrategyContext.h" />
     <ClInclude Include="TableDataService.h" />
     <ClInclude Include="Xmlelements.h" />

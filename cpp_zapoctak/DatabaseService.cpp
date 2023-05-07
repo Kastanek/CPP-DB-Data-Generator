@@ -29,14 +29,14 @@ soci::data_type DatabaseService::getDataType(const std::string& dataType)
 void DatabaseService::createTable(const Table& table, session& sql)
 {
 	sql.drop_table("Complex");
-	sql.drop_table("SALARY");
-	ddl_type ddl = sql.create_table(table.name);
-	for (auto&& column : table.columns)
+	//sql.drop_table("SALARY");
+	ddl_type ddl = sql.create_table(table.getName());
+	for (auto&& column : table)
 	{
-		if (column.nullable)
-			ddl.column(column.name, getDataType(column.dataType));
+		if (column.getNullable())
+			ddl.column(column.getName(), getDataType(column.getDataType()));
 		else
-			ddl.column(column.name, getDataType(column.dataType))("NOT NULL");
+			ddl.column(column.getName(), getDataType(column.getDataType()))("NOT NULL");
 	}
 }
 
@@ -47,18 +47,18 @@ void DatabaseService::insertData(const Table& table, session& sql)
 	// prepare statement 
 	auto insertQuery = table.getInsertQuery();
 	soci::statement stmt = (sql.prepare << insertQuery);
-	int insertBy = table.insertBy > table.records ? table.records : table.insertBy;
+	int insertBy = table.getInsertBy() > table.getInsertBy() ? table.getRecords() : table.getInsertBy();
 	cout << insertBy << endl;
 
 	vector<string> values;
-	for (int row = 0; row < table.records; row += insertBy) {
+	for (int row = 0; row < table.getRecords(); row += insertBy) {
 		transaction tr(sql);
 		{
 			//values.reserve(table.columns.size());
 			for (int i = 0; i < insertBy; i++) {
 				if ((row + i) % 100000 == 0)
-					cout << row + i << table.name << endl;
-				for (int column = 0; column < table.columns.size(); column++) {
+					cout << row + i << table.getName() << endl;
+				for (int column = 0; column < table.size(); column++) {
 
 					values.push_back(service.getData(row + i, column));
 
@@ -81,7 +81,7 @@ void DatabaseService::insertData(const Table& table, session& sql)
 
 void DatabaseService::postProcessing(const Table& table, soci::session& sql)
 {
-	sql << table.postSql;
+	sql << table.getPostSql();
 }
 
 

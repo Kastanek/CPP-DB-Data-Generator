@@ -10,14 +10,14 @@ using namespace std;
 TableDataService::TableDataService(const Table& table):table(table) {}
 
 string TableDataService::getData(int rowIx, int columnIx) {
-    auto& column = table.columns.at(columnIx);
-    auto& data = column.data;
+    auto& column = table.getColumns().at(columnIx);
+    auto& data = column.getData();
     if (rowIx < data.size()) {
         return data.at(rowIx);
     }
-    else if (!column.autogenerate) {
+    else if (!column.getAutogenerate()) {
         return EMPTY;
     }
-    std::string& type = column.dataType;
-    return strategyContext.getStrategy(type).getData(column.strategy);
+    const std::string& type = column.getDataType();
+    return strategyContext.getStrategy(type).getData(column.getStrategy());
 }
