@@ -15,8 +15,7 @@
                     <uniquePercent>12</uniquePercent>
                 </strategy>
             </column>
-
         </columns>
-        <sql> </sql>
+        <sql> CREATE TABLE XXX AS SELECT * FROM TABLE </sql>
     </table>
 </tables>
