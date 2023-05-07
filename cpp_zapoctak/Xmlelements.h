@@ -355,9 +355,5 @@ public:
 	/// <param name="idx">index of the column</param>
 	/// <returns>Column at index</returns>
 	Column& operator[](std::size_t idx);
-
-	void process();
-
-
 };
 

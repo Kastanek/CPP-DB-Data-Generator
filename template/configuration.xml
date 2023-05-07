@@ -17,6 +17,6 @@
             </column>
 
         </columns>
-        <sqlpostprocessing> </sqlpostprocessing>
+        <sql> </sql>
     </table>
 </tables>

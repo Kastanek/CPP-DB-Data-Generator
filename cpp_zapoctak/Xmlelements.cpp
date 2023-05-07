@@ -81,22 +81,6 @@ Column& Table::operator[](std::size_t idx)
 	return columns[idx];
 }
 
-void Table::process()
-{
-	vector<Column> newColumns;
-	for (auto&& c : columns) {
-		c.initStrategySeed();
-		newColumns.push_back(c);
-		for (int i = 1; i < c.getClone(); i++) {
-			Column clone(c);
-			clone.setCloneName(i + 1);
-			clone.initStrategySeed();
-			newColumns.push_back(clone);
-		}
-	}
-	columns = newColumns;
-}
-
 Column::Column(const Column& other) :name(other.name), dataType(other.dataType), nullable(other.nullable), autogenerate(other.autogenerate), clone(other.clone), data(other.data), strategy(other.strategy)
 {}
 
@@ -179,6 +163,8 @@ const std::string& Column::operator[](std::size_t idx) const
 {
 	return data[idx];
 }
+
+GeneratingStrategy::GeneratingStrategy():upperBound(""),lowerBound(""),length(8),uniquePercent(100),nullPercent(0),autoincrement(false),increment(0),records(0){}
 
 GeneratingStrategy::GeneratingStrategy(bool autoincrement, int nullPercent, int uniquePercent, int length, int records, std::string upperBound, std::string lowerBound) :
 	autoincrement(autoincrement), nullPercent(nullPercent), uniquePercent(uniquePercent), length(length), records(records), upperBound(upperBound), lowerBound(lowerBound), increment(0)
