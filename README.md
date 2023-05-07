@@ -13,15 +13,20 @@ Aplikace používá následující externí knihovny
 - [sqlite3](https://github.com/sqlite/sqlite) - relační databázový systém, který poskytuje funkcionalitu pro ukládání, organizování a správu dat v relačních tabulkách bez nutnosti připojení k databázovému serveru
 
 ## Spuštění aplikace
-### Windows (x64)
+Aplikace přijímá povinně dva argumenty:
+  1. cesta ke konfiguračnímu XML souboru (např. `./examples/allExamples.xml`)
+  2. cesta k výstupnímu `.db` souboru (např. `./data/myDatabase.db`)
+
+### Build
+#### Windows (x64)
 Aplikaci je třeba nejprve zkompilovat, to lze provést z rootu projektu na příkazové řádce `msbuild.exe ./generator.sln /p:Configuration=Release /p:Platform=x64`. Poté už stačí pouze spustit
 např. s těmito argumenty`.\x64\Release\generator.exe ./examples/allExamples.xml ./data/myDatabase.db`. Při prvním buildu by se díky
 `vcpkg.json` manifest souboru měly nainstalovat všechny potřebné dependencies.
 
-### Linux
+#### Linux
 Pro kompilaci na Linuxu je potřeba `mono`. Poté je již postup podobný.
 
-### Visual Studio
+#### Visual Studio
 Pokud máte nainstalováno Visual Studio, dvojitým poklepáním na soubor `generator.sln` v něm aplikaci otevřete. Odtud už jej stačí pustit klávesovou zkratkou `Ctrl + F5`
 ## Dokumentace
 Dokumentaci je možno vygenerovat pomocí [doxygenu](https://www.doxygen.nl/). V rootu projektu se nachází [Doxyfile](./Doxyfile), příkaz `doxygen Doxyfile` vytvoří adresář `docs`, v němž se nachází adresář `html` obsahující soubor `index.html`, který stačí otevřít v prohlížeči.
@@ -142,7 +147,7 @@ Struktura XML dokumentu je následující:
 ## Zobrazení vygenerovaných dat
 Pro zobrazení dat je nejjednodušší použít některý z webových SQLite viewers. Například [tady](https://sqliteviewer.app/) nebo [tady](https://inloop.github.io/sqlite-viewer/).
 ## Rozšiřitelnost pro jiné DB systémy
-Protože pro vytváření tabulek aplikace používá portable DDL queries, tak pro použití jiného databázového systému stačí změnit backend nastavený v [DatabaseService.cpp](./generator/DatabaseService.cpp), přidat potřebné dependenciers do [vcpkg.json](./vcpkg.json) a aplikace bude fungovat.
+Protože pro vytváření tabulek aplikace používá portable DDL queries, tak pro použití jiného databázového systému stačí změnit `backend_factory` nastavenou v [DatabaseService.cpp](./generator/DatabaseService.cpp), přidat potřebné dependencies do [vcpkg.json](./vcpkg.json) a aplikace bude fungovat.
 ## Příklady
 V adresáři `./examples` je připraveno několik příkladů použití. Doporučuji spuštění příkladu `allExamples.xml`, kde jsou všechny tabulky vygenerovány najednou a je možné porovnat s konfiguračními XML soubory.
 
