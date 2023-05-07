@@ -14,7 +14,15 @@ Aplikace používá následující externí knihovny
 
 ## Spuštění aplikace
 ### Windows (x64)
-Aplikaci je třeba nejprve zkompilovat, to lze provést z rootu projektu příkazem `msbuild.exe ./cpp_zapoctak.sln /p:Configuration=Release /p:Platform=x64`
+Aplikaci je třeba nejprve zkompilovat, to lze provést z rootu projektu na příkazové řádce `msbuild.exe ./generator.sln /p:Configuration=Release /p:Platform=x64`. Poté už stačí pouze spustit
+např. s těmito argumenty`.\x64\Release\generator.exe ./examples/allExamples.xml ./data/myDatabase.db`. Při prvním buildu by se díky
+`vcpkg.json` manifest souboru měly nainstalovat všechny potřebné dependencies.
+
+### Linux
+Pro kompilaci na Linuxu je potřeba `mono`. Poté je již postup podobný.
+
+### Visual Studio
+Pokud máte nainstalováno Visual Studio, dvojitým poklepáním na soubor `generator.sln` v něm aplikaci otevřete. Odtud už jej stačí pustut klávesovou zkratkou `Ctrl + F5`
 ## Dokumentace
 Dokumentaci je možno vygenerovat pomocí [doxygenu](https://www.doxygen.nl/). V rootu projektu se nachází [Doxyfile](./Doxyfile), příkaz `doxygen Doxyfile` vytvoří adresář `docs`, v němž se nachází adresář `html` obsahující soubor `index.html`, který stačí otevřít v prohlížeči.
 ## XML dokument
@@ -52,7 +60,7 @@ Struktura XML dokumentu je následující:
                 </strategy>
             </column>
         </columns>
-        <sql</sql>
+        <sql></sql>
 
     </table>
     <table>
@@ -132,19 +140,17 @@ Struktura XML dokumentu je následující:
 - obsahuje SQL query, která se má vykonat po vygenerování tabulky
 
 ## Zobrazení vygenerovaných dat
-
 Pro zobrazení dat je nejjednodušší použít některý z webových SQLite viewers. Například [tady](https://sqliteviewer.app/) nebo [tady](https://inloop.github.io/sqlite-viewer/).
-## Rozšiřitelnost
-
+## Rozšiřitelnost pro jiné DB systémy
+Protože pro vytváření tabulek aplikace používá portable DDL queries, tak pro použití jiného databázového systému stačí změnit backend nastavený v [DatabaseService.cpp](./generator/DatabaseService.cpp), přidat potřebné dependenciers do [vcpkg.json](./vcpkg.json) a aplikace bude fungovat.
 ## Příklady
 V adresáři `./examples` je připraveno několik příkladů použití. Doporučuji spuštění příkladu `allExamples.xml`, kde jsou všechny tabulky vygenerovány najednou a je možné porovnat s konfiguračními XML soubory.
 
-## Princip ukládání dat
-
 ## Generování náhodných dat
-
+Pro zajištění unikátnosti se používá vhodně zvolený předpočítaný seed, který pro velké intervaly možných hodnot téměř jistě zaručuje přesný počet distinct hodnot zadaných v konfiguračním souboru. Pokud budeme generovat např. 100 čísel v intervalu 0-100, se 100% unikátností, je možné, že počet distinct hodnot bude lehce nižší.
+Pro vyplnění null hodnot se používá vygenerování náhodného čísla v intervalu 0-100. Pokud je vygenerované číslo menší než hodnota `nullPercent`, do přislušné buňky se vloží hodnota `null`. Pro tabulky s méně záznamy tedy počet `null hodnot nemusí přesně odpovídat požadované hodnotě.
 
 ## Možná rozšíření
 - podpora více datových typů sloupců
 - podpora více generujících strategií, případně více parametrů těch stávajících
-- parametrické nastavení DataSource
+- parametrické nastavení Databázového systému
