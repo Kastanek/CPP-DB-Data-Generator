@@ -28,20 +28,14 @@
         <columns>
             <column name="StringColumn" autogenerate="true" type="string">
                 <data>
-                    <value>První řádek</value>
-                    <value>Druhý řádek</value>
+                    <value>First</value>
+                    <value>Second</value>
                 </data>
             </column>
             <column name="IntColumn" autogenerate="true" type="int">
                 <data>
                     <value>73</value>
                     <value>42</value>
-                </data>
-            </column>
-            <column name="LongColumn" autogenerate="true" type="long">
-                <data>
-                    <value>424242424242424242</value>
-                    <value>-8787848458845159</value>
                 </data>
             </column>
             <column name="DoubleColumn" autogenerate="true" type="double">
@@ -52,8 +46,14 @@
             </column>
             <column name="LongLongColumn" autogenerate="true" type="long long">
                 <data>
-                    <value>-9223372036854775505</value>
-                    <value>9223372036854775505</value>
+                    <value>-9223372036</value>
+                    <value>9223372036855</value>
+                </data>
+            </column>
+            <column name="DateColumn" autogenerate="true" type="date">
+                <data>
+                    <value>1998-10-04</value>
+                    <value>2023-05-05</value>
                 </data>
             </column>
             <column name="UnsignedLongLongColumn" autogenerate="true" type="unsigned long long">
