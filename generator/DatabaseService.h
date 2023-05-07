@@ -18,7 +18,7 @@ private:
 	/// </summary>
 	/// <param name="table">Table to create in a database</param>
 	/// <param name="sql">SQL session defining database connection</param>
-	void createTable(const Table& table,soci::session& sql);
+	void createTable(const Table& table, soci::session& sql);
 
 	/// <summary>
 	/// Inserts data to table in database based on Table object and soci session that defines the database connection
@@ -27,7 +27,7 @@ private:
 	/// </summary>
 	/// <param name="table">Table to create in a database</param>
 	/// <param name="sql">SQL session defining database connection</param>
-	void insertData(const Table& table,soci::session&sql);
+	void insertData(const Table& table, soci::session& sql);
 
 	/// <summary>
 	/// Performs post processing query on the constructed table
@@ -46,10 +46,10 @@ private:
 	/// <summary>
 	/// Mapping between XML configuration supported types and soci types
 	/// </summary>
-	std::map<std::string, soci::data_type> dataTypes{ 
-		{"string",soci::dt_string}, 
+	std::map<std::string, soci::data_type> dataTypes{
+		{"string",soci::dt_string},
 		{"int", soci::dt_integer},
-		{"double",soci::dt_double}, 
+		{"double",soci::dt_double},
 		{"date",soci::dt_date},
 		{"long long",soci::dt_long_long},
 		{"unsigned long long",soci::dt_unsigned_long_long}
@@ -61,5 +61,5 @@ public:
 	/// </summary>
 	/// <param name="tables">vector of Table objects to insert to a database</param>
 	/// <param name="databaseString">databse configuration string</param>
-	void createTables(const std::vector<Table>& tables, const std::string & databaseString);
+	void createTables(const std::vector<Table>& tables, const std::string& databaseString);
 };

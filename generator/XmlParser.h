@@ -15,5 +15,5 @@ public:
 	/// <param name="path"></param>
 	/// <param name="tables"></param>
 	/// <returns>parsed vector of Table objects</returns>
-	bool parse(const char * path, std::vector<Table>& tables);
+	bool parse(const char* path, std::vector<Table>& tables);
 };

@@ -7,17 +7,17 @@
 
 
 using namespace std;
-TableDataService::TableDataService(const Table& table):table(table) {}
+TableDataService::TableDataService(const Table& table) :table(table) {}
 
 string TableDataService::getData(int rowIx, int columnIx) {
-    auto& column = table[columnIx];
+	auto& column = table[columnIx];
 
-    if (rowIx < column.size()) {
-        return column[rowIx];
-    }
-    else if (!column.getAutogenerate()) {
-        return EMPTY;
-    }
-    const std::string& type = column.getDataType();
-    return strategyContext.getStrategy(type).getData(column.getStrategy());
+	if (rowIx < column.size()) {
+		return column[rowIx];
+	}
+	else if (!column.getAutogenerate()) {
+		return EMPTY;
+	}
+	const std::string& type = column.getDataType();
+	return strategyContext.getStrategy(type).getData(column.getStrategy());
 }

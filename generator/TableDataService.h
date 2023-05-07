@@ -1,4 +1,5 @@
 #pragma once
+
 #include <string>
 #include <vector>
 #include "StrategyContext.h"
@@ -20,7 +21,7 @@ private:
 	/// <param name="table"></param>
 	StrategyContext strategyContext;
 
-	const std::string EMPTY="";
+	const std::string EMPTY = "";
 
 public:
 	/// <summary>

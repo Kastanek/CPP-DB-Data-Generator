@@ -4,6 +4,63 @@
 #include <vector>
 
 using namespace std;
+
+////////////////////////////////////////////////////////////////////////////
+//GeneratingStrategy stuff
+////////////////////////////////////////////////////////////////////////////
+
+GeneratingStrategy::GeneratingStrategy() :upperBound(""), lowerBound(""), length(8), uniquePercent(100), nullPercent(0), autoincrement(false), increment(0), records(0) {}
+
+GeneratingStrategy::GeneratingStrategy(bool autoincrement, int nullPercent, int uniquePercent, int length, int records, std::string upperBound, std::string lowerBound) :
+	autoincrement(autoincrement), nullPercent(nullPercent), uniquePercent(uniquePercent), length(length), records(records), upperBound(upperBound), lowerBound(lowerBound), increment(0)
+{}
+
+long GeneratingStrategy::getSeed(long unique)
+{
+	seed++;
+	return unique == 0 ? sessionseed : seed % unique + sessionseed;
+}
+
+
+long GeneratingStrategy::getIncrement()
+{
+	return increment++;
+}
+
+bool GeneratingStrategy::isAutoIncrement() const
+{
+	return autoincrement;
+}
+
+int GeneratingStrategy::getNullPercent() const
+{
+	return nullPercent;
+}
+
+int GeneratingStrategy::getUniquePercent() const
+{
+	return uniquePercent;
+}
+
+int GeneratingStrategy::getLength() const {
+	return length;
+}
+
+int GeneratingStrategy::getRecords() const {
+	return records;
+}
+
+const std::string& GeneratingStrategy::getUpperBound() const {
+	return upperBound;
+}
+
+const std::string& GeneratingStrategy::getLowerBound() const {
+	return lowerBound;
+}
+/////////////////////////////////////////////////////////////////
+//Table stuff
+/////////////////////////////////////////////////////////////////
+
 Table::Table(string name, int records, int insertBy, string postSql) :name(name), records(records), insertBy(insertBy), postSql(postSql)
 {}
 string Table::getName() const
@@ -79,12 +136,19 @@ Column& Table::operator[](std::size_t idx)
 {
 	return columns[idx];
 }
+////////////////////////////////////////////////
+//Column staff
+////////////////////////////////////////////////
 
 Column::Column(const Column& other) :name(other.name), dataType(other.dataType), nullable(other.nullable), autogenerate(other.autogenerate), clone(other.clone), data(other.data), strategy(other.strategy)
 {}
 
 Column::Column(std::string name, std::string dataType, bool nullable, bool autogenerate, int clone) :
 	name(name), dataType(dataType), nullable(nullable), autogenerate(autogenerate), clone(clone) {}
+GeneratingStrategy& Column::getStrategy()
+{
+	return strategy;
+}
 
 const string& Column::getName() const
 {
@@ -115,12 +179,6 @@ const std::string& Column::getDataType() const
 {
 	return dataType;
 }
-
-GeneratingStrategy& Column::getStrategy()
-{
-	return strategy;
-}
-
 
 void Column::addData(string&& d)
 {
@@ -161,53 +219,3 @@ const std::string& Column::operator[](std::size_t idx) const
 {
 	return data[idx];
 }
-
-GeneratingStrategy::GeneratingStrategy():upperBound(""),lowerBound(""),length(8),uniquePercent(100),nullPercent(0),autoincrement(false),increment(0),records(0){}
-
-GeneratingStrategy::GeneratingStrategy(bool autoincrement, int nullPercent, int uniquePercent, int length, int records, std::string upperBound, std::string lowerBound) :
-	autoincrement(autoincrement), nullPercent(nullPercent), uniquePercent(uniquePercent), length(length), records(records), upperBound(upperBound), lowerBound(lowerBound), increment(0)
-{}
-
-long GeneratingStrategy::getSeed(long unique)
-{
-	seed++;
-	return unique == 0 ? sessionseed : seed % unique + sessionseed;
-}
-
-
-long GeneratingStrategy::getIncrement()
-{
-	return increment++;
-}
-
-bool GeneratingStrategy::isAutoIncrement() const
-{
-	return autoincrement;
-}
-
-int GeneratingStrategy::getNullPercent() const
-{
-	return nullPercent;
-}
-
-int GeneratingStrategy::getUniquePercent() const
-{
-	return uniquePercent;
-}
-
-int GeneratingStrategy::getLength() const {
-	return length;
-}
-
-int GeneratingStrategy::getRecords() const {
-	return records;
-}
-
-const std::string& GeneratingStrategy::getUpperBound() const {
-	return upperBound;
-}
-
-const std::string& GeneratingStrategy::getLowerBound() const {
-	return lowerBound;
-}
-

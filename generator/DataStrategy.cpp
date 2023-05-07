@@ -11,7 +11,7 @@ string IntegerDataStrategy::getData(GeneratingStrategy& strategy) {
 	if (strategy.isAutoIncrement())
 		return to_string(strategy.getLength());
 	long seed = calculateSeed(strategy);
-	std::mt19937 rng(seed);
+	mt19937 rng(seed);
 	if (null(strategy.getNullPercent(), rng))
 		return "";
 	int lower;
@@ -26,19 +26,19 @@ string IntegerDataStrategy::getData(GeneratingStrategy& strategy) {
 		else
 			upper = stoi(strategy.getUpperBound());
 	}
-	catch (std::exception) {
-		throw std::invalid_argument("Invalid lower or upper bound for integer data type");
+	catch (exception) {
+		throw invalid_argument("Invalid lower or upper bound for integer data type");
 	}
 
 
 
-	std::uniform_int_distribution<int> dist(lower, upper);
-	return std::to_string(dist(rng));
+	uniform_int_distribution<int> dist(lower, upper);
+	return to_string(dist(rng));
 }
 
 string DoubleDataStrategy::getData(GeneratingStrategy& strategy) {
 	long seed = calculateSeed(strategy);
-	std::mt19937 rng(seed);
+	mt19937 rng(seed);
 
 	if (null(strategy.getNullPercent(), rng))
 		return "";
@@ -58,22 +58,21 @@ string DoubleDataStrategy::getData(GeneratingStrategy& strategy) {
 	catch (exception) {
 		throw invalid_argument("Invalid lower or upper bound for double data type");
 	}
-	std::uniform_real_distribution<double> dist(lower, upper);
-	return std::to_string(dist(rng));
+	uniform_real_distribution<double> dist(lower, upper);
+	return to_string(dist(rng));
 }
 
 string StringDataStrategy::getData(GeneratingStrategy& strategy) {
 	long seed = calculateSeed(strategy);
-	std::mt19937 rng(seed);
+	mt19937 rng(seed);
 
 	if (null(strategy.getNullPercent(), rng))
 		return "";
 
-	const std::string charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-	// Create a distribution over the character set
-	std::uniform_int_distribution<int> dist(0, charset.size() - 1);
+	const string charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+	uniform_int_distribution<int> dist(0, charset.size() - 1);
 	// Generate the random string by appending random characters from the character set
-	std::string result;
+	string result;
 	result.reserve(strategy.getLength());
 	for (int i = 0; i < strategy.getLength(); i++) {
 		result += charset[dist(rng)];
@@ -82,14 +81,14 @@ string StringDataStrategy::getData(GeneratingStrategy& strategy) {
 }
 string DateDataStrategy::getData(GeneratingStrategy& strategy) {
 	long seed = calculateSeed(strategy);
-	std::mt19937 rng(seed);
+	mt19937 rng(seed);
 
 	if (null(strategy.getNullPercent(), rng))
 		return "";
 
 	// Extract lower and upper bounds as strings
-	std::string lowerBound = strategy.getLowerBound();
-	std::string upperBound = strategy.getUpperBound();
+	string lowerBound = strategy.getLowerBound();
+	string upperBound = strategy.getUpperBound();
 	// Parse lower and upper bounds as dates
 	if (lowerBound.empty())
 		lowerBound = "1900-01-01";
@@ -103,35 +102,32 @@ string DateDataStrategy::getData(GeneratingStrategy& strategy) {
 	}
 	catch (exception)
 	{
-		throw std::invalid_argument("Invalid lower or upper bound for date data type");
+		throw invalid_argument("Invalid lower or upper bound for date data type");
 	}
 	// Convert lower and upper bounds to time_t values
-	std::time_t lowerTime = std::mktime(&lowerDate);
-	std::time_t upperTime = std::mktime(&upperDate);
-	// Define a uniform distribution over the range of time_t values
-	std::uniform_int_distribution<std::time_t> dist(lowerTime, upperTime);
-
-	// Generate a random time_t value
-	std::time_t randomTime = dist(rng);
-	std::tm result = {};
+	time_t lowerTime = mktime(&lowerDate);
+	time_t upperTime = mktime(&upperDate);
+	uniform_int_distribution<time_t> dist(lowerTime, upperTime);
+	time_t randomTime = dist(rng);
+	tm result = {};
 	localtime_s(&result, &randomTime);
-	std::ostringstream s;
-	s << std::put_time(&result, "%Y-%m-%d");
+	ostringstream s;
+	s << put_time(&result, "%Y-%m-%d");
 	return s.str();
 
 }
 
-std::tm DateDataStrategy::parseDate(const std::string& dateStr) {
+tm DateDataStrategy::parseDate(const string& dateStr) {
 	try {
-		std::tm date = { 0 };
-		std::istringstream ss(dateStr);
-		std::string token;
-		std::getline(ss, token, '-');
-		date.tm_year = std::stoi(token) - 1900;
-		std::getline(ss, token, '-');
-		date.tm_mon = std::stoi(token);
-		std::getline(ss, token, '-');
-		date.tm_mday = std::stoi(token);
+		tm date = { 0 };
+		istringstream ss(dateStr);
+		string token;
+		getline(ss, token, '-');
+		date.tm_year = stoi(token) - 1900;
+		getline(ss, token, '-');
+		date.tm_mon = stoi(token);
+		getline(ss, token, '-');
+		date.tm_mday = stoi(token);
 		return date;
 	}
 	catch (exception) {
@@ -139,12 +135,12 @@ std::tm DateDataStrategy::parseDate(const std::string& dateStr) {
 	}
 }
 
-std::string LongLongDataStrategy::getData(GeneratingStrategy& strategy)
+string LongLongDataStrategy::getData(GeneratingStrategy& strategy)
 {
 	if (strategy.isAutoIncrement())
 		return to_string(strategy.getIncrement());
 	long seed = calculateSeed(strategy);
-	std::mt19937 rng(seed);
+	mt19937 rng(seed);
 
 	if (null(strategy.getNullPercent(), rng))
 		return "";
@@ -162,18 +158,18 @@ std::string LongLongDataStrategy::getData(GeneratingStrategy& strategy)
 			upper = stoll(strategy.getUpperBound());
 	}
 	catch (exception) {
-		throw std::invalid_argument("Invalid lower or upper bound for long long data type");
+		throw invalid_argument("Invalid lower or upper bound for long long data type");
 	}
-	std::uniform_int_distribution<long long> dist(lower, upper);
-	return std::to_string(dist(rng));
+	uniform_int_distribution<long long> dist(lower, upper);
+	return to_string(dist(rng));
 }
 
-std::string UnsignedLongLongDataStrategy::getData(GeneratingStrategy& strategy)
+string UnsignedLongLongDataStrategy::getData(GeneratingStrategy& strategy)
 {
 	if (strategy.isAutoIncrement())
 		return to_string(strategy.getIncrement());
 	long seed = calculateSeed(strategy);
-	std::mt19937 rng(seed);
+	mt19937 rng(seed);
 
 	if (null(strategy.getNullPercent(), rng))
 		return "";
@@ -191,10 +187,10 @@ std::string UnsignedLongLongDataStrategy::getData(GeneratingStrategy& strategy)
 			upper = stoull(strategy.getUpperBound());
 	}
 	catch (exception) {
-		throw std::invalid_argument("Invalid lower or upper bound for unsigned long long data type");
+		throw invalid_argument("Invalid lower or upper bound for unsigned long long data type");
 	}
-	std::uniform_int_distribution<unsigned long long> dist(lower, upper);
-	return std::to_string(dist(rng));
+	uniform_int_distribution<unsigned long long> dist(lower, upper);
+	return to_string(dist(rng));
 }
 long DataStrategy::calculateSeed(GeneratingStrategy& strategy)
 {
@@ -202,9 +198,9 @@ long DataStrategy::calculateSeed(GeneratingStrategy& strategy)
 	return strategy.getSeed(unique);
 }
 
-bool DataStrategy::null(int nullPercent, std::mt19937& rng)
+bool DataStrategy::null(int nullPercent, mt19937& rng)
 {
-	std::uniform_int_distribution<int> dist(0, 100);
+	uniform_int_distribution<int> dist(0, 100);
 	return dist(rng) < nullPercent;
 }
 

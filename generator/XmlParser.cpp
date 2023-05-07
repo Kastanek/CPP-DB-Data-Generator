@@ -16,7 +16,7 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 	if (!result)
 	{
 		cerr << "XML file parsing failed: " << result.description() << endl;
-		return 1;
+		return false;
 	}
 
 	xml_node xmlTables = doc.child("tables");
@@ -29,11 +29,8 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 			xmlTable.child_value("sql")
 		);
 
-
-		// Process columns
 		xml_node xmlColumns = xmlTable.child("columns");
 
-		// Process column data and strategy
 		for (xml_node xmlColumn = xmlColumns.child("column"); xmlColumn; xmlColumn = xmlColumn.next_sibling("column"))
 		{
 			Column column(
@@ -49,13 +46,9 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 			{
 				string dataValue = xmlValue.text().get();
 				column.addData(move(dataValue));
-				// process data value
 			}
 
 			xml_node xmlStrategy = xmlColumn.child("strategy");
-
-
-			// Process strategies
 
 			GeneratingStrategy strategy(
 				xmlStrategy.attribute("autoincrement").as_bool(false),
@@ -68,11 +61,6 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 			);
 
 			column.setStrategy(move(strategy));
-
-			// process other strategies
-
-
-
 			column.initStrategySeed();
 			table.addColumn(move(column));
 
@@ -83,11 +71,9 @@ bool XMLParser::parse(const char* path, vector<Table>& tables) {
 				table.addColumn(move(clone));
 			}
 		}
-
-
-		// process SQL post-processing
 		tables.push_back(move(table));
 	}
+	return true;
 }
 
 

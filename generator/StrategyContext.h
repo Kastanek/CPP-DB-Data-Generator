@@ -16,11 +16,11 @@ private:
 	std::map<std::string, std::unique_ptr<DataStrategy>> strategies;
 
 public:
-    StrategyContext();
+	StrategyContext();
 
 	/// <summary>
 	/// Returns reference to the strategy based on dataType specifier
 	/// </summary>
 	DataStrategy& getStrategy(const std::string& dataType);
-	
+
 };

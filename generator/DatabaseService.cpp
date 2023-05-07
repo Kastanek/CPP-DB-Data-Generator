@@ -12,10 +12,10 @@
 using namespace std;
 using namespace soci;
 
-backend_factory const& backEnd = *soci::factory_sqlite3();
+backend_factory const& backEnd = *factory_sqlite3();
 
 
-soci::data_type DatabaseService::getDataType(const std::string& dataType)
+data_type DatabaseService::getDataType(const string& dataType)
 {
 	auto it = dataTypes.find(dataType);
 
@@ -42,9 +42,8 @@ void DatabaseService::insertData(const Table& table, session& sql)
 {
 	TableDataService service(table);
 	indicator ind = i_null;
-	// prepare statement 
 	auto insertQuery = table.getInsertQuery();
-	soci::statement stmt = (sql.prepare << insertQuery);
+	statement stmt = (sql.prepare << insertQuery);
 	int insertBy = table.getInsertBy() > table.getInsertBy() ? table.getRecords() : table.getInsertBy();
 
 	vector<string> values;
@@ -55,7 +54,7 @@ void DatabaseService::insertData(const Table& table, session& sql)
 		{
 			values.reserve(table.size());
 			for (int i = 0; i < insertBy; i++) {
-				if (row+i >= table.getRecords()) break;
+				if (row + i >= table.getRecords()) break;
 				for (int column = 0; column < table.size(); column++) {
 
 					values.push_back(service.getData(row + i, column));
@@ -83,7 +82,7 @@ void DatabaseService::insertData(const Table& table, session& sql)
 	cout << "Data for table " << table.getName() << " were succesfully inserted" << endl;
 }
 
-void DatabaseService::postProcessing(const Table& table, soci::session& sql)
+void DatabaseService::postProcessing(const Table& table, session& sql)
 {
 	if (table.getPostSql().empty()) return;
 	sql << table.getPostSql();
@@ -91,7 +90,7 @@ void DatabaseService::postProcessing(const Table& table, soci::session& sql)
 
 
 
-void DatabaseService::createTables(const std::vector<Table>& tables, const std::string& databaseString)
+void DatabaseService::createTables(const vector<Table>& tables, const string& databaseString)
 {
 	auto start = chrono::high_resolution_clock::now();
 
@@ -104,7 +103,7 @@ void DatabaseService::createTables(const std::vector<Table>& tables, const std::
 			postProcessing(table, sql);
 			cout << endl;
 		}
-		catch (std::exception const& e)
+		catch (exception const& e)
 		{
 			cerr << e.what() << endl;
 		}
