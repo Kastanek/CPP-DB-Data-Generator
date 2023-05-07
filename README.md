@@ -22,7 +22,7 @@ Pro získání dependencies k následnému buildu budete potřebovat [vcpkg pack
 ```
 //Windows
 
-mkdir cd C:\src\vcpkg                                       //recommended path for vcpk
+mkdir cd C:\src\vcpkg                                       //recommended path for vcpkg
 cd C:\src\vcpkg   
 git clone https://github.com/Microsoft/vcpkg.git
 .\vcpkg\bootstrap-vcpkg.bat
