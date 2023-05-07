@@ -18,6 +18,17 @@ Aplikace přijímá povinně dva argumenty:
   2. cesta k výstupnímu `.db` souboru (např. `./data/myDatabase.db`)
 
 ### Build
+Pro získání dependencies k následnému buildu budete potřebovat [vcpkg package manager](https://vcpkg.io/en/)
+```
+//Windows
+
+mkdir cd C:\src\vcpkg                                       //recommended path for vcpk
+cd C:\src\vcpkg   
+git clone https://github.com/Microsoft/vcpkg.git
+.\vcpkg\bootstrap-vcpkg.bat
+vcpkg integrate install
+```
+Podrobnější informace k jeho nainstalování naleznete na [oficiálních](https://vcpkg.io/en/getting-started.html) stránkách
 #### Windows (x64)
 Aplikaci je třeba nejprve zkompilovat, to lze provést z rootu projektu na příkazové řádce `msbuild.exe ./generator.sln /p:Configuration=Release /p:Platform=x64`. Poté už stačí pouze spustit
 např. s těmito argumenty`.\x64\Release\generator.exe ./examples/allExamples.xml ./data/myDatabase.db`. Při prvním buildu by se díky
