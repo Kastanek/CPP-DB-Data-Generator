@@ -22,7 +22,7 @@ např. s těmito argumenty`.\x64\Release\generator.exe ./examples/allExamples.xm
 Pro kompilaci na Linuxu je potřeba `mono`. Poté je již postup podobný.
 
 ### Visual Studio
-Pokud máte nainstalováno Visual Studio, dvojitým poklepáním na soubor `generator.sln` v něm aplikaci otevřete. Odtud už jej stačí pustut klávesovou zkratkou `Ctrl + F5`
+Pokud máte nainstalováno Visual Studio, dvojitým poklepáním na soubor `generator.sln` v něm aplikaci otevřete. Odtud už jej stačí pustit klávesovou zkratkou `Ctrl + F5`
 ## Dokumentace
 Dokumentaci je možno vygenerovat pomocí [doxygenu](https://www.doxygen.nl/). V rootu projektu se nachází [Doxyfile](./Doxyfile), příkaz `doxygen Doxyfile` vytvoří adresář `docs`, v němž se nachází adresář `html` obsahující soubor `index.html`, který stačí otevřít v prohlížeči.
 ## XML dokument
