@@ -74,45 +74,54 @@ public:
 	/// <param name="unique">Percent of unique values in a column</param>
 	/// <returns>Seed for random data generation</returns>
 	long getSeed(long unique);
+
 	/// <summary>
 	/// For autoincrementing columns, returns previous+1
 	/// </summary>
 	/// <returns>previous +1</returns>
 	long getIncrement();
+
 	/// <summary>
 	/// Determines whether the column is autoincrementing
 	/// </summary>
 	/// <returns>true if it is autoincrementing</returns>
 	bool isAutoIncrement() const;
+
 	/// <summary>
 	/// Getter for nullPercent
 	/// </summary>
 	/// <returns>The value of nullPercent field</returns>
 	int getNullPercent() const;
+
 	/// <summary>
 	/// Getter for uniquePercent
 	/// </summary>
 	/// <returns>The value of uniquePercent field</returns>
 	int getUniquePercent() const;
+
 	/// <summary>
 	/// Getter for length
 	/// </summary>
 	/// <returns>The value of length field</returns>
 	int getLength() const;
+
 	/// <summary>
 	/// Getter for records
 	/// </summary>
 	/// <returns>TRhe value of records field</returns>
 	int getRecords() const;
+
 	/// <summary>
 	/// Initializes sessionRandom unique seed for every column
 	/// </summary>
 	void initSeed();
+
 	/// <summary>
 	/// Getter for upperBound
 	/// </summary>
 	/// <returns>The value of upperBoundField</returns>
 	const std::string& getUpperBound() const;
+
 	/// <summary>
 	/// Getter for lowerBound
 	/// </summary>
