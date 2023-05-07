@@ -20,7 +20,7 @@ void processTable(Table& table) {
         newColumns.push_back(c);
         for (int i = 1; i <c.getClone(); i++) {
             Column clone(c);
-            clone.setCloneName(c.getName(), i + 1);
+            clone.setCloneName(i + 1);
             clone.initStrategySeed();
             newColumns.push_back(clone);
         }
