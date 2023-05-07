@@ -10,10 +10,10 @@ using namespace std;
 TableDataService::TableDataService(const Table& table):table(table) {}
 
 string TableDataService::getData(int rowIx, int columnIx) {
-    auto& column = table.getColumns().at(columnIx);
-    auto& data = column.getData();
-    if (rowIx < data.size()) {
-        return data.at(rowIx);
+    auto& column = table[columnIx];
+
+    if (rowIx < column.size()) {
+        return column[rowIx];
     }
     else if (!column.getAutogenerate()) {
         return EMPTY;

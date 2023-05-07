@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <tables>
-    <table name="Complex" records="20" insertBy="100">
+    <table name="Complex" records="5000000" insertBy="20000">
         <columns>
             <column name="ID" type="unsigned long long" autogenerate="true">
                 <strategy autoincrement="true">
@@ -56,7 +56,7 @@
                 </data>
                 <strategy>
                     <uniquePercent>
-                        85
+                        100
                     </uniquePercent>
                     <lowerBound>500</lowerBound>
                     <upperBound>10000</upperBound>

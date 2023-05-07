@@ -54,10 +54,9 @@ void DatabaseService::insertData(const Table& table, session& sql)
 	for (int row = 0; row < table.getRecords(); row += insertBy) {
 		transaction tr(sql);
 		{
-			//values.reserve(table.columns.size());
+			values.reserve(table.size());
 			for (int i = 0; i < insertBy; i++) {
-				if ((row + i) % 100000 == 0)
-					cout << row + i << table.getName() << endl;
+				if (i >= table.getRecords()) break;
 				for (int column = 0; column < table.size(); column++) {
 
 					values.push_back(service.getData(row + i, column));
@@ -76,7 +75,10 @@ void DatabaseService::insertData(const Table& table, session& sql)
 			}
 		}
 		tr.commit();
+		cout << "Transaction of " <<insertBy <<" records was performed" << endl;
 	}
+	cout << endl;
+	cout<<"Data for table " << table.getName() << " were succesfully inserted" << endl;
 }
 
 void DatabaseService::postProcessing(const Table& table, soci::session& sql)
