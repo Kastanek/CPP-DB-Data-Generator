@@ -181,10 +181,10 @@ Pro vyplnění null hodnot se používá vygenerování náhodného čísla v in
 - spravuje všechny konkrétní strategie odděděné od abstraktní třídy [DataStrategy](generator/DataStrategy.h)
 ### [DataStrategy](generator/DataStrategy.h)
 - base třída pro všechny generující strategie pro různé typy dat, využívá Strategy Design Pattern
+## Diagram
+- níže je jednoduchý diagram popisující hlavní vztahy mezi třídami a jejich nejdůležitější metody
+![diagram](uml/diagram.svg)
 ## Možná rozšíření
 - podpora více datových typů sloupců
 - podpora více generujících strategií, případně více parametrů těch stávajících
 - parametrické nastavení Databázového systému
-## Diagram
-- níže je jednoduchý diagram popisující hlavní vztahy mezi třídami a jejich nejdůležitější metody
-![diagram](uml/diagram.svg)
