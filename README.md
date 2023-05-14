@@ -166,7 +166,25 @@ V adresáři `./examples` je připraveno několik příkladů použití. Doporu�
 Pro zajištění unikátnosti se používá vhodně zvolený předpočítaný seed, který pro velké intervaly možných hodnot téměř jistě zaručuje přesný počet distinct hodnot zadaných v konfiguračním souboru. Pokud budeme generovat např. 100 čísel v intervalu 0-100, se 100% unikátností, je možné, že počet distinct hodnot bude lehce nižší.
 Pro vyplnění null hodnot se používá vygenerování náhodného čísla v intervalu 0-100. Pokud je vygenerované číslo menší než hodnota `nullPercent`, do přislušné buňky se vloží hodnota `null`. Pro tabulky s méně záznamy tedy počet `null hodnot nemusí přesně odpovídat požadované hodnotě.
 
+## Architektura
+### [XmlElements.h](generator/Xmlelements.h)
+- třídy reprezentující mapování z XML souboru do C++ tříd, tedy `Table`, `Column`, `GeneratingStrategy`
+### [XmlParser](generator/Xmlparser.h)
+- parser pro XML soubor, zodpovědný za namapování z XML tagů do C++ tříd `Table`, `Column`, `GeneratingStrategy`
+### [DatabaseService](generator/DatabaseService.h)
+- zodpovědná za vytvoření tabulek naparsovaných  [XmlParsererem](generator/Xmlparser.h)
+- pro určení hodnoty na konkrétní řádek a sloupec tabulky využívá [TableDataService](generator/TableDataService.h)
+### [TableDataService](generator/TableDataService.h)
+- zodpovědná za určení hodnoty pro konkrétní řádek a sloupec tabulky
+- využívá [StrategyContext](generator/StrategyContext.h) pro výběr konkrétní strategie určené pro vygenerování hodnoty pro konkrétní datový typ, řádek a sloupec tabulky
+### [StrategyContext](generator/StrategyContext.h)
+- spravuje všechny konkrétní strategie odděděné od abstraktní třídy [DataStrategy](generator/DataStrategy.h)
+### [DataStrategy](generator/DataStrategy.h)
+- base třída pro všechny generující strategie pro různé typy dat, využívá Strategy Design Pattern
 ## Možná rozšíření
 - podpora více datových typů sloupců
 - podpora více generujících strategií, případně více parametrů těch stávajících
 - parametrické nastavení Databázového systému
+## Diagram
+- níže je jednoduchý diagram popisující hlavní vztahy mezi třídami a jejich nejdůležitější metody
+![diagram](uml/diagram.svg)
